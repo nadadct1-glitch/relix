@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>NEXUS MUNDUS Ω — Intelligence Mondiale</title>
+
+<!-- Google Translate   http://localhost:5500/index.html-->         
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'fr',
+    includedLanguages: 'fr,en,de,zh-CN,ja',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   VARIABLES
+═══════════════════════════════════════════════════ */
+:root {
+  --orange:       #FF6B00;
+  --orange-light: #FF8C3A;
+  --orange-dark:  #E55A00;
+  --orange-pale:  #FFF3E8;
+  --orange-pale2: #FFE4CC;
+  --white:   #FFFFFF;
+  --bg:      #F5F7FA;
+  --bg2:     #EEF1F6;
+  --text:    #1A1D2E;
+  --text2:   #5A6070;
+  --text3:   #9BA5B4;
+  --border:  #E8EBF0;
+  --red:     #FF3B5C;
+  --green:   #22C55E;
+  --blue:    #3B82F6;
+  --purple:  #8B5CF6;
+  --yellow:  #F59E0B;
+  --teal:    #14B8A6;
+ 
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+  --card-shadow-hover: 0 8px 32px rgba(255,107,0,0.18);
+ 
+  --r:    16px;
+  --r-sm: 10px;
+  --r-xs: 6px;
+ 
+  --font:  'Plus Jakarta Sans', sans-serif;
+  --font2: 'Space Grotesk', sans-serif;
+ 
+  /* Hauteurs fixes — utilisées partout pour les calculs sticky */
+  --tbar-h: 32px;   /* translate bar */
+  --nav-h:  64px;   /* top nav */
+  --sidebar-w: 260px;
+}
+ 
+/* ═══════════════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+ 
+/* IMPORTANT : overflow-x hidden seulement sur body, pas html
+   html:overflow-x:hidden casse position:sticky */
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+ 
+::-webkit-scrollbar { width:4px; height:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--orange-pale2); border-radius:4px; }
+ 
+/* ═══════════════════════════════════════════════════
+   TRANSLATE BAR
+═══════════════════════════════════════════════════ */
+.translate-bar {
+  background: linear-gradient(90deg, var(--orange), var(--orange-light));
+  height: var(--tbar-h);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-shrink: 0;
+}
+.translate-bar-left {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#google_translate_element { display:flex; align-items:center; }
+#google_translate_element .goog-te-combo {
+  border:none; border-radius:6px; padding:3px 8px;
+  font-size:11px; background:rgba(255,255,255,0.2);
+  color:white; cursor:pointer; outline:none;
+}
+ 
+/* ═══════════════════════════════════════════════════
+   TOP NAV
+═══════════════════════════════════════════════════ */
+.topnav {
+  background: var(--white);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: var(--tbar-h);   /* exactement sous la translate bar */
+  z-index: 900;
+  box-shadow: var(--shadow-sm);
+}
+ 
+.logo {
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none; flex-shrink:0;
+}
+.logo-icon {
+  width:38px; height:38px;
+  background:linear-gradient(135deg,var(--orange),var(--orange-light));
+  border-radius:10px; display:flex; align-items:center;
+  justify-content:center; color:white; font-size:18px;
+  flex-shrink:0; box-shadow:0 4px 12px rgba(255,107,0,0.3);
+}
+.logo-text { line-height:1.2; }
+.logo-title {
+  font-family:var(--font2); font-weight:700; font-size:14px;
+  color:var(--text); letter-spacing:0.5px;
+}
+.logo-sub { font-size:9px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; }
+ 
+.nav-search {
+  flex:1; max-width:500px;
+  display:flex; align-items:center; gap:8px;
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:10px; padding:0 14px; transition:all 0.2s;
+}
+.nav-search:focus-within {
+  border-color:var(--orange); background:white;
+  box-shadow:0 0 0 3px rgba(255,107,0,0.1);
+}
+.nav-search input {
+  flex:1; background:none; border:none; outline:none;
+  font-family:var(--font); font-size:13px; color:var(--text); padding:10px 0;
+}
+.nav-search input::placeholder { color:var(--text3); }
+ 
+.search-btn {
+  background:linear-gradient(135deg,var(--orange),var(--orange-light));
+  color:white; border:none; border-radius:8px;
+  padding:7px 16px; font-size:12px; font-weight:600;
+  cursor:pointer; transition:all 0.2s; white-space:nowrap;
+  box-shadow:0 2px 8px rgba(255,107,0,0.3);
+}
+.search-btn:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(255,107,0,0.4); }
+.search-btn.loading { opacity:0.7; pointer-events:none; }
+ 
+.nav-right { display:flex; align-items:center; gap:8px; margin-left:auto; }
+ 
+.nav-btn {
+  width:36px; height:36px; border-radius:10px;
+  border:1.5px solid var(--border); background:white;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:16px; color:var(--text2);
+  transition:all 0.2s; position:relative; flex-shrink:0;
+}
+.nav-btn:hover { border-color:var(--orange); color:var(--orange); }
+ 
+.notif-badge {
+  position:absolute; top:-3px; right:-3px;
+  background:var(--red); color:white; border-radius:50%;
+  width:14px; height:14px; font-size:8px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  border:2px solid white;
+}
+ 
+.live-badge {
+  background:linear-gradient(135deg,var(--red),#FF6B8A);
+  color:white; padding:4px 10px; border-radius:20px;
+  font-size:10px; font-weight:700; letter-spacing:0.5px;
+  display:flex; align-items:center; gap:5px;
+  animation:pulse-badge 2s infinite;
+  flex-shrink:0;
+}
+@keyframes pulse-badge { 0%,100%{opacity:1} 50%{opacity:0.7} }
+.live-dot { width:6px; height:6px; border-radius:50%; background:white; flex-shrink:0; }
+ 
+/* Hamburger */
+.menu-toggle {
+  display:none;
+  width:36px; height:36px; border-radius:10px;
+  border:1.5px solid var(--border); background:white;
+  align-items:center; justify-content:center;
+  cursor:pointer; flex-direction:column; gap:4px;
+  padding:8px; flex-shrink:0;
+}
+.menu-toggle span {
+  width:100%; height:2px; background:var(--text);
+  border-radius:2px; transition:all 0.3s;
+}
+.menu-toggle.open span:nth-child(1) { transform:rotate(45deg) translate(4px,4px); }
+.menu-toggle.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.menu-toggle.open span:nth-child(3) { transform:rotate(-45deg) translate(4px,-4px); }
+ 
+/* Mobile search overlay */
+.nav-search-mobile-overlay {
+  display:none;
+  position:fixed;
+  top: calc(var(--tbar-h) + var(--nav-h));
+  left:0; right:0;
+  background:white;
+  border-bottom:2px solid var(--border);
+  padding:10px 16px;
+  z-index:880;
+  gap:8px;
+  align-items:center;
+  box-shadow: var(--shadow-md);
+}
+.nav-search-mobile-overlay.open { display:flex; }
+.nav-search-mobile-overlay input {
+  flex:1; border:1.5px solid var(--border); border-radius:10px;
+  padding:9px 14px; font-family:var(--font); font-size:13px;
+  color:var(--text); outline:none; background:var(--bg);
+  transition:border-color 0.2s;
+}
+.nav-search-mobile-overlay input:focus { border-color:var(--orange); background:white; }
+ 
+/* ═══════════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════════ */
+.app-layout {
+  display:flex;
+  min-height: calc(100vh - var(--tbar-h) - var(--nav-h));
+}
+ 
+/* ═══════════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════════ */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: sticky;
+  top: calc(var(--tbar-h) + var(--nav-h));
+  height: calc(100vh - var(--tbar-h) - var(--nav-h));
+  z-index: 800;
+}
+ 
+.sidebar-section { padding:16px 14px 8px; }
+.sidebar-title {
+  font-size:10px; font-weight:700; color:var(--text3);
+  letter-spacing:1.5px; text-transform:uppercase;
+  margin-bottom:8px; padding:0 4px;
+}
+.nav-item {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; border-radius:var(--r-sm);
+  cursor:pointer; transition:all 0.2s;
+  text-decoration:none; color:var(--text2);
+  margin-bottom:2px; font-size:13px; font-weight:500;
+}
+.nav-item:hover { background:var(--orange-pale); color:var(--orange); }
+.nav-item.active {
+  background:linear-gradient(135deg,var(--orange),var(--orange-light));
+  color:white; box-shadow:0 4px 12px rgba(255,107,0,0.3);
+}
+.nav-item .icon { font-size:16px; flex-shrink:0; width:20px; text-align:center; }
+.nav-item .badge {
+  margin-left:auto; background:var(--red); color:white;
+  border-radius:20px; padding:1px 6px;
+  font-size:10px; font-weight:700;
+}
+.nav-item.active .badge { background:rgba(255,255,255,0.3); }
+.nav-item .tag {
+  margin-left:auto; font-size:9px; font-weight:700;
+  padding:2px 6px; border-radius:4px; letter-spacing:0.5px;
+}
+.sidebar-divider { height:1px; background:var(--border); margin:8px 14px; }
+ 
+.alert-item {
+  padding:10px 12px; cursor:pointer; border-radius:var(--r-sm);
+  margin:2px 8px; transition:all 0.2s;
+  border-left:3px solid transparent;
+}
+.alert-item:hover { background:var(--bg); }
+.alert-item.critical { border-left-color:var(--red); }
+.alert-item.high     { border-left-color:var(--orange); }
+.alert-item.medium   { border-left-color:var(--yellow); }
+.alert-item-title { font-size:11px; font-weight:600; color:var(--text); line-height:1.3; margin-bottom:2px; }
+.alert-item-sub   { font-size:10px; color:var(--text3); }
+.alert-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+ 
+/* Sidebar overlay (mobile) */
+.sidebar-overlay {
+  display:none;
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.4);
+  z-index: 850;
+  backdrop-filter:blur(4px);
+}
+.sidebar-overlay.open { display:block; }
+ 
+/* ═══════════════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════════════ */
+.main-content {
+  flex:1;
+  min-width:0;      /* empêche flex overflow */
+  overflow-x:hidden;
+  padding:20px;
+}
+ 
+/* ═══════════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════════ */
+.card {
+  background:white; border-radius:var(--r);
+  border:1.5px solid var(--border); overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.card-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 20px; border-bottom:1px solid var(--border);
+}
+.card-title {
+  font-family:var(--font2); font-size:14px; font-weight:700;
+  color:var(--text); display:flex; align-items:center; gap:8px;
+}
+.card-title-icon {
+  width:28px; height:28px; border-radius:8px;
+  background:var(--orange-pale);
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+  flex-shrink:0;
+}
+.card-badge {
+  background:var(--red); color:white; border-radius:20px;
+  padding:2px 8px; font-size:10px; font-weight:700; white-space:nowrap;
+}
+.card-badge.green  { background:var(--green); }
+.card-badge.orange { background:var(--orange); }
+.card-badge.blue   { background:var(--blue); }
+.card-body { padding:16px 20px; }
+ 
+/* ═══════════════════════════════════════════════════
+   METRIC CAROUSEL
+═══════════════════════════════════════════════════ */
+.carousel-section { margin-bottom:20px; }
+.carousel-header {
+  display:flex; align-items:center;
+  justify-content:space-between; margin-bottom:8px;
+}
+.carousel-label { font-size:12px; color:var(--text2); font-weight:600; }
+.carousel-nav { display:flex; gap:6px; }
+.car-btn {
+  width:30px; height:30px; border:1.5px solid var(--border);
+  border-radius:8px; background:white; cursor:pointer;
+  font-size:18px; display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s; flex-shrink:0;
+}
+.car-btn:hover { border-color:var(--orange); color:var(--orange); }
+.car-btn:disabled { opacity:0.3; cursor:default; }
+.carousel-track-wrap { overflow:hidden; width:100%; }
+.carousel-track {
+  display:flex; gap:10px;
+  transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+}
+.carousel-dots { display:flex; gap:4px; justify-content:center; margin-top:8px; }
+.car-dot {
+  width:5px; height:5px; border-radius:50%;
+  background:var(--border); cursor:pointer; transition:all 0.2s;
+}
+.car-dot.active { width:16px; border-radius:3px; background:var(--orange); }
+ 
+/* ═══════════════════════════════════════════════════
+   AI ANALYSIS ZONE
+═══════════════════════════════════════════════════ */
+.ai-zone {
+  background:white; border-radius:var(--r);
+  border:1.5px solid var(--border);
+  margin-bottom:20px; overflow:hidden; box-shadow:var(--shadow-sm);
+}
+.ai-zone-header {
+  background:linear-gradient(135deg,var(--orange),var(--orange-light));
+  padding:16px 20px; display:flex; align-items:center; gap:12px; color:white;
+}
+.ai-icon {
+  width:40px; height:40px; background:rgba(255,255,255,0.2);
+  border-radius:12px; display:flex; align-items:center;
+  justify-content:center; font-size:20px; flex-shrink:0;
+}
+.ai-header-text h3 { font-family:var(--font2); font-size:15px; font-weight:700; }
+.ai-header-text p  { font-size:11px; opacity:0.85; margin-top:1px; }
+.ai-status-block   { margin-left:auto; font-size:11px; opacity:0.8; text-align:right; flex-shrink:0; }
+.ai-body  { padding:20px; }
+.ai-welcome { text-align:center; padding:20px; }
+.ai-welcome h4 { font-size:16px; font-weight:700; color:var(--text); margin-bottom:8px; }
+.ai-welcome p  { font-size:13px; color:var(--text2); line-height:1.6; }
+.ai-quick-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; justify-content:center; }
+.quick-btn {
+  padding:7px 14px; border-radius:20px; border:1.5px solid var(--border);
+  background:white; font-size:12px; font-weight:600; color:var(--text2);
+  cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:5px;
+}
+.quick-btn:hover { border-color:var(--orange); color:var(--orange); background:var(--orange-pale); }
+.ai-result { font-size:13px; color:var(--text); line-height:1.7; }
+.ai-result h1, .ai-result h2, .ai-result h3, .ai-result h4 {
+  color:var(--orange); font-family:var(--font2); margin:12px 0 6px;
+}
+.ai-result h2 { font-size:14px; }
+.ai-result h3 { font-size:13px; }
+.ai-thinking {
+  display:flex; align-items:center; gap:12px;
+  padding:16px 20px; background:var(--orange-pale); border-radius:var(--r-sm);
+}
+.ai-thinking span { font-size:13px; color:var(--orange); font-weight:600; }
+.dot-anim span {
+  display:inline-block; width:6px; height:6px; border-radius:50%;
+  background:var(--orange); margin:0 2px; animation:dotbounce 1.2s infinite;
+}
+.dot-anim span:nth-child(2) { animation-delay:0.2s; }
+.dot-anim span:nth-child(3) { animation-delay:0.4s; }
+@keyframes dotbounce { 0%,80%,100%{transform:scale(0.3);opacity:0.3} 40%{transform:scale(1);opacity:1} }
+.ai-meta {
+  display:flex; gap:12px; font-size:11px; color:var(--text3);
+  margin-top:12px; padding-top:12px; border-top:1px solid var(--border); flex-wrap:wrap;
+}
+.ai-meta .ok { color:var(--green); font-weight:600; }
+ 
+/* ═══════════════════════════════════════════════════
+   WORLD MAP
+═══════════════════════════════════════════════════ */
+.world-map-container {
+  background:white; border-radius:var(--r);
+  border:1.5px solid var(--border); overflow:hidden;
+  margin-bottom:20px; box-shadow:var(--shadow-sm);
+}
+.map-header {
+  padding:14px 20px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+#worldCanvas {
+  width:100%; height:280px; display:block;
+  background:#0a1628; cursor:crosshair;
+}
+.map-legend {
+  padding:10px 20px; display:flex; gap:14px;
+  flex-wrap:wrap; border-top:1px solid var(--border);
+}
+.legend-item { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--text2); }
+.legend-dot  { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+ 
+/* ═══════════════════════════════════════════════════
+   CONTENT GRID
+═══════════════════════════════════════════════════ */
+.content-grid {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) 320px;
+  gap:20px;
+}
+.right-panel { display:flex; flex-direction:column; gap:16px; min-width:0; }
+ 
+/* ═══════════════════════════════════════════════════
+   TENSION BARS
+═══════════════════════════════════════════════════ */
+.tension-item { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.tension-label {
+  font-size:12px; color:var(--text2); font-weight:500;
+  width:140px; flex-shrink:0;
+ 
+  /* Troncature propre si débordement */
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.tension-bar  { flex:1; height:6px; background:var(--bg2); border-radius:3px; overflow:hidden; min-width:40px; }
+.tension-fill { height:100%; border-radius:3px; transition:width 1.2s ease; }
+.tension-pct  { font-size:12px; font-weight:700; width:36px; text-align:right; flex-shrink:0; }
+ 
+/* ═══════════════════════════════════════════════════
+   CONFLICT LIST
+═══════════════════════════════════════════════════ */
+.conflict-item {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 0; border-bottom:1px solid var(--border);
+  cursor:pointer; transition:all 0.2s;
+}
+.conflict-item:last-child { border-bottom:none; }
+.conflict-item:hover { padding-left:4px; }
+.conflict-dot {
+  width:10px; height:10px; border-radius:50%; flex-shrink:0;
+  animation:pulse-dot 2s infinite;
+}
+@keyframes pulse-dot { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(0.6);opacity:0.5} }
+.conflict-name   { font-size:13px; font-weight:600; color:var(--text); }
+.conflict-region { font-size:11px; color:var(--text3); margin-top:1px; }
+.severity-badge {
+  font-size:10px; font-weight:700; padding:3px 8px;
+  border-radius:6px; letter-spacing:0.5px; flex-shrink:0; white-space:nowrap;
+}
+.severity-critical { background:#FEE2E2; color:#DC2626; }
+.severity-high     { background:#FFF3E8; color:var(--orange); }
+.severity-medium   { background:#FEF3C7; color:var(--yellow); }
+ 
+/* ═══════════════════════════════════════════════════
+   PREDICTION GRID
+═══════════════════════════════════════════════════ */
+.prediction-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.prediction-card {
+  background:var(--bg); border-radius:var(--r-sm);
+  padding:14px; border:1.5px solid var(--border);
+  cursor:pointer; transition:all 0.2s;
+}
+.prediction-card:hover { border-color:var(--orange); background:var(--orange-pale); }
+.pred-domain { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+.pred-title  { font-size:12px; font-weight:600; color:var(--text); margin-bottom:6px; line-height:1.3; }
+.pred-prob   { font-family:var(--font2); font-size:22px; font-weight:700; margin-bottom:2px; }
+.pred-horizon{ font-size:10px; color:var(--text3); }
+ 
+/* ═══════════════════════════════════════════════════
+   SCENARIO
+═══════════════════════════════════════════════════ */
+.scenario-item {
+  display:flex; gap:12px; align-items:flex-start;
+  padding:12px; border-radius:var(--r-sm);
+  border:1.5px solid var(--border); margin-bottom:8px;
+  cursor:pointer; transition:all 0.2s;
+}
+.scenario-item:hover { border-color:var(--orange); background:var(--orange-pale); }
+.scenario-icon  { font-size:20px; flex-shrink:0; }
+.scenario-body  { flex:1; min-width:0; }
+.scenario-title { font-size:12px; font-weight:700; color:var(--text); margin-bottom:3px; }
+.scenario-desc  { font-size:11px; color:var(--text2); line-height:1.4; }
+.scenario-pct   {
+  font-family:var(--font2); font-size:18px; font-weight:700;
+  flex-shrink:0; align-self:center;
+}
+ 
+/* ═══════════════════════════════════════════════════
+   ECO WIDGET
+═══════════════════════════════════════════════════ */
+.eco-item {
+  display:flex; align-items:center; gap:12px;
+  padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer;
+}
+.eco-item:last-child { border-bottom:none; }
+.eco-icon {
+  width:34px; height:34px; border-radius:10px;
+  background:var(--orange-pale);
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; flex-shrink:0;
+}
+.eco-name  { font-size:12px; font-weight:600; color:var(--text); }
+.eco-sub   { font-size:10px; color:var(--text3); margin-top:1px; }
+.eco-value { font-family:var(--font2); font-size:14px; font-weight:700; flex-shrink:0; }
+.eco-trend { font-size:10px; font-weight:700; flex-shrink:0; padding:2px 5px; border-radius:4px; }
+ 
+/* ═══════════════════════════════════════════════════
+   CORRELATIONS
+═══════════════════════════════════════════════════ */
+.corr-item {
+  background:var(--bg); border-radius:10px; padding:12px;
+  margin-bottom:8px; border:1.5px solid var(--border);
+  cursor:pointer; transition:all 0.2s;
+  display:flex; gap:12px; align-items:flex-start;
+}
+.corr-item:hover { border-color:var(--orange); }
+.corr-coeff {
+  width:40px; height:40px; border-radius:10px;
+  background:var(--orange-pale); display:flex; align-items:center;
+  justify-content:center; font-family:var(--font2);
+  font-size:13px; font-weight:800; color:var(--orange); flex-shrink:0;
+}
+.corr-title { font-size:12px; font-weight:700; color:var(--text); margin-bottom:2px; }
+.corr-desc  { font-size:11px; color:var(--text2); line-height:1.4; }
+ 
+/* ═══════════════════════════════════════════════════
+   NEWS FEED
+═══════════════════════════════════════════════════ */
+.news-item {
+  display:flex; gap:12px; padding:12px 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer; transition:all 0.2s;
+}
+.news-item:last-child { border-bottom:none; }
+.news-item:hover { padding-left:4px; }
+.news-icon {
+  width:36px; height:36px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+}
+.news-title { font-size:12px; font-weight:600; color:var(--text); line-height:1.4; margin-bottom:3px; }
+.news-meta  { display:flex; gap:8px; font-size:10px; color:var(--text3); flex-wrap:wrap; }
+.news-tag   { font-weight:700; color:var(--orange); }
+ 
+/* ═══════════════════════════════════════════════════
+   ORACLE WIDGET
+═══════════════════════════════════════════════════ */
+.oracle-widget {
+  background:linear-gradient(135deg,#1A1D2E 0%,#2A2D40 100%);
+  border-radius:var(--r); padding:20px; color:white;
+  position:relative; overflow:hidden;
+}
+.oracle-widget::before {
+  content:'🌍'; position:absolute; right:-10px; top:-15px;
+  font-size:80px; opacity:0.08; pointer-events:none;
+}
+.oracle-title { font-family:var(--font2); font-size:16px; font-weight:700; margin-bottom:4px; }
+.oracle-sub   { font-size:12px; opacity:0.7; margin-bottom:14px; }
+.oracle-input {
+  width:100%; background:rgba(255,255,255,0.08);
+  border:1.5px solid rgba(255,255,255,0.15);
+  border-radius:10px; padding:10px 14px;
+  font-family:var(--font); font-size:12px; color:white;
+  outline:none; resize:none; min-height:70px;
+  margin-bottom:10px; transition:all 0.2s;
+}
+.oracle-input::placeholder { color:rgba(255,255,255,0.4); }
+.oracle-input:focus { border-color:var(--orange); background:rgba(255,255,255,0.12); }
+.oracle-selects { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.oracle-select {
+  background:rgba(255,255,255,0.08);
+  border:1.5px solid rgba(255,255,255,0.15);
+  border-radius:8px; padding:8px 10px;
+  font-family:var(--font); font-size:11px; color:white;
+  outline:none; cursor:pointer;
+}
+.oracle-select option { background:#1A1D2E; color:white; }
+.oracle-btn {
+  width:100%; background:linear-gradient(135deg,var(--orange),var(--orange-light));
+  color:white; border:none; border-radius:10px; padding:11px;
+  font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow:0 4px 16px rgba(255,107,0,0.4);
+}
+.oracle-btn:hover  { transform:translateY(-1px); box-shadow:0 6px 20px rgba(255,107,0,0.5); }
+.oracle-btn:disabled { opacity:0.6; transform:none; cursor:not-allowed; }
+.oracle-result {
+  margin-top:14px; background:rgba(255,255,255,0.06);
+  border-radius:10px; padding:12px; font-size:12px; line-height:1.6;
+  color:rgba(255,255,255,0.9); display:none;
+  max-height:200px; overflow-y:auto;
+}
+.oracle-result.visible { display:block; }
+ 
+/* ═══════════════════════════════════════════════════
+   CLIMATE WIDGET
+═══════════════════════════════════════════════════ */
+.climate-ring-container { display:flex; align-items:center; justify-content:center; padding:20px; gap:20px; flex-wrap:wrap; }
+.climate-ring { position:relative; width:100px; height:100px; flex-shrink:0; }
+.climate-ring svg { transform:rotate(-90deg); }
+.climate-ring-label { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.climate-ring-value { font-family:var(--font2); font-size:18px; font-weight:800; color:var(--orange); }
+.climate-ring-text  { font-size:9px; color:var(--text3); font-weight:600; }
+.climate-stats { flex:1; min-width:140px; }
+.climate-stat { display:flex; justify-content:space-between; align-items:center; padding:5px 0; font-size:12px; }
+.climate-stat-name { color:var(--text2); font-weight:500; }
+.climate-stat-val  { font-weight:700; }
+ 
+/* ═══════════════════════════════════════════════════
+   STATS GRID
+═══════════════════════════════════════════════════ */
+.stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.stat-box {
+  background:var(--bg); border-radius:var(--r-sm); padding:14px;
+  text-align:center; border:1.5px solid var(--border);
+  cursor:pointer; transition:all 0.2s;
+}
+.stat-box:hover { border-color:var(--orange); background:var(--orange-pale); }
+.stat-val { font-family:var(--font2); font-size:20px; font-weight:800; color:var(--orange); }
+.stat-lbl { font-size:10px; color:var(--text3); font-weight:600; margin-top:3px; line-height:1.3; }
+ 
+/* ═══════════════════════════════════════════════════
+   MODALS
+═══════════════════════════════════════════════════ */
+.modal-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.5); backdrop-filter:blur(8px);
+  z-index:1000; display:none;
+  align-items:center; justify-content:center; padding:20px;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:white; border-radius:20px; width:100%;
+  max-width:560px; max-height:90vh; overflow-y:auto;
+  animation:modalIn 0.25s ease;
+  box-shadow:0 20px 60px rgba(0,0,0,0.2);
+}
+@keyframes modalIn { from{opacity:0;transform:scale(0.95) translateY(10px)} to{opacity:1;transform:none} }
+.modal-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 24px 16px; border-bottom:1px solid var(--border);
+}
+.modal-title { font-family:var(--font2); font-size:18px; font-weight:700; color:var(--text); }
+.modal-close {
+  width:32px; height:32px; border-radius:8px;
+  border:1.5px solid var(--border); background:white;
+  cursor:pointer; display:flex; align-items:center;
+  justify-content:center; font-size:16px; color:var(--text2);
+  transition:all 0.2s; flex-shrink:0;
+}
+.modal-close:hover { border-color:var(--red); color:var(--red); }
+.modal-body   { padding:20px 24px; }
+.modal-footer { padding:16px 24px; border-top:1px solid var(--border); display:flex; gap:10px; justify-content:flex-end; }
+ 
+.form-group { margin-bottom:16px; }
+.form-label {
+  display:block; font-size:12px; font-weight:600; color:var(--text2);
+  margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;
+}
+.form-input {
+  width:100%; border:1.5px solid var(--border); border-radius:10px;
+  padding:10px 14px; font-family:var(--font); font-size:13px;
+  color:var(--text); background:white; outline:none; transition:all 0.2s;
+}
+.form-input:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,107,0,0.1); }
+.form-input::placeholder { color:var(--text3); }
+textarea.form-input { resize:vertical; min-height:80px; }
+select.form-input   { cursor:pointer; }
+ 
+.btn {
+  padding:10px 20px; border-radius:10px; font-size:13px; font-weight:700;
+  cursor:pointer; transition:all 0.2s; border:none;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.btn-primary {
+  background:linear-gradient(135deg,var(--orange),var(--orange-light));
+  color:white; box-shadow:0 4px 12px rgba(255,107,0,0.3);
+}
+.btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(255,107,0,0.4); }
+.btn-secondary {
+  background:var(--bg); color:var(--text2);
+  border:1.5px solid var(--border);
+}
+.btn-secondary:hover { border-color:var(--orange); color:var(--orange); }
+ 
+.report-chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.report-chip {
+  padding:5px 12px; border-radius:20px; border:1.5px solid var(--border);
+  font-size:11px; font-weight:600; color:var(--text2); cursor:pointer; transition:all 0.2s;
+}
+.report-chip.selected { background:var(--orange); border-color:var(--orange); color:white; }
+ 
+/* ═══════════════════════════════════════════════════
+   TOASTS
+═══════════════════════════════════════════════════ */
+.toast-container {
+  position:fixed; top:calc(var(--tbar-h) + var(--nav-h) + 10px);
+  right:20px; z-index:1100;
+  display:flex; flex-direction:column; gap:8px; pointer-events:none;
+  max-width:340px; width:calc(100vw - 40px);
+}
+.toast {
+  background:white; border-radius:12px; padding:12px 16px;
+  display:flex; align-items:flex-start; gap:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.12);
+  pointer-events:all; animation:toastIn 0.25s ease;
+  border:1.5px solid var(--border);
+}
+@keyframes toastIn { from{opacity:0;transform:translateX(16px)} to{opacity:1;transform:none} }
+.toast-icon  { font-size:16px; flex-shrink:0; margin-top:1px; }
+.toast-title { font-size:13px; font-weight:700; color:var(--text); }
+.toast-sub   { font-size:11px; color:var(--text3); margin-top:1px; }
+.toast.success { border-left:4px solid var(--green); }
+.toast.warning { border-left:4px solid var(--yellow); }
+.toast.error   { border-left:4px solid var(--red); }
+.toast.info    { border-left:4px solid var(--orange); }
+.toast.ai      { border-left:4px solid var(--purple); }
+ 
+/* ═══════════════════════════════════════════════════
+   BOTTOM TABS (MOBILE)
+═══════════════════════════════════════════════════ */
+.bottom-tabs {
+  display:none;
+  position:fixed; bottom:0; left:0; right:0;
+  background:white; border-top:1px solid var(--border);
+  z-index:850; padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -4px 20px rgba(0,0,0,0.08);
+}
+.bottom-tabs-inner { display:flex; align-items:stretch; }
+.tab-btn {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:10px 4px 8px; cursor:pointer; transition:all 0.2s;
+  border:none; background:none; gap:3px; position:relative;
+}
+.tab-btn .tab-icon  { font-size:20px; line-height:1; }
+.tab-btn .tab-label { font-size:9px; font-weight:600; color:var(--text3); letter-spacing:0.3px; }
+.tab-btn.active .tab-label { color:var(--orange); }
+.tab-btn.active::before {
+  content:''; position:absolute; top:0; left:50%;
+  transform:translateX(-50%); width:32px; height:3px;
+  background:var(--orange); border-radius:0 0 3px 3px;
+}
+.tab-btn .tab-badge {
+  position:absolute; top:6px; right:calc(50% - 18px);
+  background:var(--red); color:white; border-radius:50%;
+  width:14px; height:14px; font-size:8px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  border:2px solid white;
+}
+ 
+/* ═══════════════════════════════════════════════════
+   PAGE SECTIONS
+═══════════════════════════════════════════════════ */
+.page-section         { display:none; }
+.page-section.active  { display:block; }
+.fade-in { animation:fadeIn 0.4s ease both; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+ 
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — 1400px+
+═══════════════════════════════════════════════════ */
+@media (min-width:1400px) {
+  .content-grid { grid-template-columns: minmax(0,1fr) 380px; }
+}
+ 
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — TABLET ≤1024px
+═══════════════════════════════════════════════════ */
+@media (max-width:1024px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  .right-panel {
+    display:grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap:16px;
+  }
+  .prediction-grid { grid-template-columns: repeat(3,1fr); }
+}
+ 
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — MOBILE ≤768px
+═══════════════════════════════════════════════════ */
+@media (max-width:768px) {
+  :root {
+    --nav-h:    56px;
+    --tbar-h:   30px;
+    --sidebar-w: 280px;
+  }
+ 
+  /* Hamburger visible, search bar desktop cachée */
+  .menu-toggle { display:flex; }
+  .nav-search  { display:none; }
+ 
+  /* Search toggle button visible */
+  .search-toggle-btn { display:flex !important; }
+ 
+  /* Logo text caché pour gagner de la place */
+  .logo-text { display:none; }
+ 
+  /* Live badge : garder le dot, cacher le texte */
+  .live-badge .live-text { display:none; }
+ 
+  /* Sidebar : tiroir latéral depuis la gauche */
+  .sidebar {
+    position:fixed;
+    left:-100%;
+    top: calc(var(--tbar-h) + var(--nav-h));
+    height: calc(100vh - var(--tbar-h) - var(--nav-h));
+    z-index:860;
+    box-shadow:4px 0 20px rgba(0,0,0,0.15);
+    transition:left 0.3s ease;
+  }
+  .sidebar.open { left:0; }
+ 
+  /* Main content */
+  .main-content {
+    padding:12px;
+    padding-bottom:80px; /* place pour les bottom tabs */
+  }
+ 
+  /* Bottom tabs visibles */
+  .bottom-tabs { display:block; }
+ 
+  /* Content grid : colonne unique */
+  .content-grid { grid-template-columns:1fr; }
+ 
+  /* Right panel : colonne unique en mobile */
+  .right-panel {
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+ 
+  /* Prediction grid : 2 colonnes */
+  .prediction-grid { grid-template-columns:1fr 1fr; }
+ 
+  /* Canvas map moins haute */
+  #worldCanvas { height:200px; }
+  .map-header  { padding:10px 14px; }
+ 
+  /* Tension : labels plus courts */
+  .tension-label { width:100px; font-size:11px; }
+ 
+  /* Oracle selects : colonne unique */
+  .oracle-selects { grid-template-columns:1fr; }
+ 
+  /* Modals : bottom sheet */
+  .modal-overlay { align-items:flex-end; padding:0; }
+  .modal         { border-radius:16px 16px 0 0; max-height:85vh; }
+ 
+  /* Translate bar left text caché */
+  .translate-bar-left .tbar-text { display:none; }
+ 
+  /* Toast : centré en bas de la nav */
+  .toast-container { right:10px; left:10px; max-width:none; }
+ 
+  /* Stats grid responsive */
+  .stats-grid { grid-template-columns:1fr 1fr; }
+ 
+  /* Map legend wrap */
+  .map-legend { gap:8px; }
+  .legend-item { font-size:10px; }
+}
+ 
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — PETIT MOBILE ≤480px
+═══════════════════════════════════════════════════ */
+@media (max-width:480px) {
+  .main-content { padding:8px; padding-bottom:80px; }
+  .card-body    { padding:12px 14px; }
+  .card-header  { padding:12px 14px; }
+  .ai-body      { padding:14px; }
+  .ai-zone-header { padding:12px 14px; }
+  .oracle-widget  { padding:16px; }
+ 
+  /* Prediction grid : 1 colonne sur très petit écran */
+  .prediction-grid { grid-template-columns:1fr 1fr; gap:8px; }
+ 
+  /* Conflict table sur mobile : cacher colonnes secondaires */
+  .conflict-table-col-hide { display:none; }
+ 
+  .tension-label { width:85px; font-size:10px; }
+  .tension-pct   { font-size:11px; width:30px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- GOOGLE TRANSLATE BAR -->
+<div class="translate-bar">
+  <div class="translate-bar-left">
+    🌐 <span>NEXUS RELIX</span>
+  </div>
+  <div id="google_translate_element"></div>
+</div>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="logo" href="#">
+    <div class="logo-icon">🌍</div>
+    <div class="logo-text">
+      <div class="logo-title">NEXUS MONDE <span style="color:var(--orange)">Ω</span></div>
+      <div class="logo-sub">Intelligence Mondiale</div>
+    </div>
+  </a>
+  
+  <div class="nav-search" id="navSearch">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="Rechercher: conflits, économie, climat, IA..." onkeydown="if(event.key==='Enter')doSearch()"/>
+    <button class="search-btn" id="searchBtn" onclick="doSearch()">🔍 Analyser</button>
+  </div>
+  
+  <div class="nav-right">
+    <button class="nav-btn search-toggle" style="display:none" onclick="toggleMobileSearch()" id="searchToggle">🔍</button>
+    <div class="live-badge"><div class="live-dot"></div><span>LIVE</span></div>
+    <button class="nav-btn" onclick="showNotifications()" title="Alertes">
+      🔔
+      <span class="notif-badge">5</span>
+    </button>
+    <button class="nav-btn" onclick="openModal('reportModal')" title="Rapport IA">📊</button>
+    <button class="nav-btn" onclick="openModal('settingsModal')" title="Paramètres">⚙️</button>
+  </div>
+</nav>
+
+<!-- APP LAYOUT -->
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Navigation principale -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navigation</div>
+      <div class="nav-item active" onclick="showPage('home',this)"><span class="icon">🏠</span> Tableau de Bord</div>
+      <div class="nav-item" onclick="showPage('conflicts',this)"><span class="icon">⚔️</span> Conflits <span class="badge">32</span></div>
+      <div class="nav-item" onclick="showPage('economy',this)"><span class="icon">💰</span> Économie</div>
+      <div class="nav-item" onclick="showPage('climate',this)"><span class="icon">🌡️</span> Climat <span class="tag" style="background:#DCFCE7;color:#16A34A">URGENCE</span></div>
+      <div class="nav-item" onclick="showPage('humanity',this)"><span class="icon">👤</span> Humanité</div>
+      <div class="nav-item" onclick="showPage('predictions',this)"><span class="icon">🔮</span> Prédictions</div>
+      <div class="nav-item" onclick="showPage('regions',this)"><span class="icon">🗺️</span> Régions</div>
+      <div class="nav-item" onclick="openModal('oracleModalFull')"><span class="icon">🧠</span> Oracle IA</div>
+    </div>
+    
+    <div class="sidebar-divider"></div>
+    
+    <!-- Alertes critiques -->
+    <div class="sidebar-section">
+      <div class="sidebar-title" style="color:var(--red)">🔴 Alertes Critiques</div>
+    </div>
+    <div id="sidebarAlerts">
+      <div class="alert-item critical" onclick="searchQuery('Gaza conflit Israël 2025')">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">
+          <div class="alert-dot" style="background:var(--red);animation:pulse-dot 1s infinite"></div>
+          <div class="alert-item-title">Escalade Gaza</div>
+          <div style="margin-left:auto;font-size:9px;color:var(--text3)">LIVE</div>
+        </div>
+        <div class="alert-item-sub">Menace d'élargissement régional</div>
+      </div>
+      <div class="alert-item critical" onclick="searchQuery('Ukraine Russie front conflit 2025')">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">
+          <div class="alert-dot" style="background:var(--red);animation:pulse-dot 1.5s infinite"></div>
+          <div class="alert-item-title">Ukraine / Russie</div>
+          <div style="margin-left:auto;font-size:9px;color:var(--text3)">24h</div>
+        </div>
+        <div class="alert-item-sub">Lignes de front actives</div>
+      </div>
+      <div class="alert-item high" onclick="searchQuery('famine Soudan 2025')">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">
+          <div class="alert-dot" style="background:var(--orange)"></div>
+          <div class="alert-item-title">Famine Soudan</div>
+          <div style="margin-left:auto;font-size:9px;color:var(--text3)">URGENT</div>
+        </div>
+        <div class="alert-item-sub">Niveau catastrophique IPC-5</div>
+      </div>
+      <div class="alert-item medium" onclick="searchQuery('canicule record monde 2025')">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">
+          <div class="alert-dot" style="background:var(--yellow)"></div>
+          <div class="alert-item-title">Canicule mondiale</div>
+          <div style="margin-left:auto;font-size:9px;color:var(--text3)">2025</div>
+        </div>
+        <div class="alert-item-sub">Records Europe/Asie/Amériques</div>
+      </div>
+    </div>
+    
+    <div class="sidebar-divider"></div>
+    
+    <!-- Flux live -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">📰 Flux Live</div>
+    </div>
+    <div class="alert-item" onclick="searchQuery('FMI croissance mondiale 2025')">
+      <div class="alert-item-title">FMI: Croissance 3.1% en 2025</div>
+      <div class="alert-item-sub">Endettement + IA disruptive</div>
+    </div>
+    <div class="alert-item" onclick="searchQuery('énergie solaire record installation 2025')">
+      <div class="alert-item-title">Record solaire: +500 GW/an</div>
+      <div class="alert-item-sub">Transition énergétique accélérée</div>
+    </div>
+    <div class="alert-item" onclick="searchQuery('OMS grippe aviaire H5N1 2025')">
+      <div class="alert-item-title">OMS: Vigilance H5N1</div>
+      <div class="alert-item-sub">Surveillance renforcée</div>
+    </div>
+    
+    <div style="padding:16px 14px;margin-top:auto">
+      <div style="background:var(--orange-pale);border-radius:12px;padding:14px;text-align:center">
+        <div style="font-size:20px;margin-bottom:6px">🧠</div>
+        <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:4px">NEXUS IA Active</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:10px">Recherche mondiale + Analyses en temps réel</div>
+        <button class="btn btn-primary" style="width:100%;font-size:12px;padding:8px" onclick="openModal('oracleModalFull')">🔍 Analyser maintenant</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    
+    <!-- PAGE: HOME -->
+    <div class="page-section active" id="page-home">
+      
+      <!-- Metrics row -->
+       <div style="margin-bottom:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <span style="font-size:12px;color:var(--text2);font-weight:600">Indicateurs mondiaux</span>
+                <div style="display:flex;gap:6px">
+                <button class="car-btn" id="metPrev" onclick="slideMetrics(-1)">&#8249;</button>
+                <button class="car-btn" id="metNext" onclick="slideMetrics(1)">&#8250;</button>
+                </div>
+            </div>
+            <div style="overflow:hidden;width:100%">
+                <div id="metricsTrack" style="display:flex;gap:10px;transition:transform 0.35s ease;will-change:transform"></div>
+            </div>
+            <div id="metricsDots" style="display:flex;gap:4px;justify-content:center;margin-top:8px"></div>
+        </div>
+      <!-- <div class="metrics-row" id="metricsRow">
+        <div class="metric-card featured">
+          <div class="metric-value">8.1B</div>
+          <div class="metric-label">Population Mondiale</div>
+          <div class="metric-trend">↑ +200k/jour</div>
+        </div>
+        <div class="metric-card" onclick="searchQuery('conflits armés monde 2025')">
+          <div class="metric-value" style="color:var(--red)">32</div>
+          <div class="metric-label">Conflits Actifs</div>
+          <div class="metric-trend trend-stable">→ Stable</div>
+        </div>
+        <div class="metric-card" onclick="searchQuery('réchauffement climatique 2025')">
+          <div class="metric-value" style="color:var(--orange)">+1.48°</div>
+          <div class="metric-label">Réchauffement Global</div>
+          <div class="metric-trend trend-up">↑ Hausse</div>
+        </div>
+        <div class="metric-card" onclick="searchQuery('PIB croissance économique mondiale 2025')">
+          <div class="metric-value" style="color:var(--green)">$109T</div>
+          <div class="metric-label">PIB Mondial</div>
+          <div class="metric-trend trend-up">↑ +3.1%</div>
+        </div>
+        <div class="metric-card" onclick="searchQuery('faim insécurité alimentaire monde 2025')">
+          <div class="metric-value" style="color:var(--red)">703M</div>
+          <div class="metric-label">Personnes Affamées</div>
+          <div class="metric-trend trend-down">↓ FAO 2024</div>
+        </div>
+        <div class="metric-card" onclick="searchQuery('intelligence artificielle utilisateurs 2025')">
+          <div class="metric-value" style="color:var(--purple)">800M</div>
+          <div class="metric-label">Users IA Quotidiens</div>
+          <div class="metric-trend trend-up">↑ +40%</div>
+        </div>
+        <div class="metric-card" onclick="searchQuery('déplacés réfugiés monde 2025')">
+          <div class="metric-value" style="color:var(--orange)">120M</div>
+          <div class="metric-label">Déplacés Forcés</div>
+          <div class="metric-trend trend-up">↑ UNHCR</div>
+        </div>
+      </div> -->
+      
+      <!-- Domain tabs -->
+      <div style="margin-bottom:20px">
+        <div style="overflow:hidden;width:100%">
+            <div id="domainTrack" style="display:flex;gap:8px;transition:transform 0.35s ease"></div>
+        </div>
+        <div id="domainDots" style="display:flex;gap:4px;justify-content:center;margin-top:8px"></div>
+      </div>
+      
+      <!-- AI Analysis Zone -->
+      <div class="ai-zone fade-in">
+        <div class="ai-zone-header">
+          <div class="ai-icon">🧠</div>
+          <div class="ai-header-text">
+            <h3>NEXUS Intelligence — Analyse IA mondiale</h3>
+            <p>Recherche web en temps réel · Analyse géopolitique · Prédictions</p>
+          </div>
+          <div style="margin-left:auto;font-size:11px;opacity:0.8;text-align:right">
+            <div id="aiStatus" style="font-weight:700">● Prête</div>
+            <div id="aiTime">—</div>
+          </div>
+        </div>
+        <div class="ai-body">
+          <div id="aiThinking" class="ai-thinking" style="display:none">
+            <span>🔍 NEXUS analyse en cours...</span>
+            <div class="dot-anim"><span></span><span></span><span></span></div>
+          </div>
+          <div id="aiResult">
+            <div class="ai-welcome">
+              <h4>Bienvenue dans NEXUS MUNDUS Ω</h4>
+              <p>Utilisez la barre de recherche ou les boutons rapides ci-dessous pour lancer une analyse mondiale par IA avec recherche web en temps réel.</p>
+              <div class="ai-quick-btns">
+                <button class="quick-btn" onclick="searchQuery('crises conflits guerres monde 2025')">🔴 Crises mondiales</button>
+                <button class="quick-btn" onclick="searchQuery('économie mondiale récession 2025')">💰 Économie</button>
+                <button class="quick-btn" onclick="searchQuery('changement climatique urgence 2025')">🌍 Climat</button>
+                <button class="quick-btn" onclick="searchQuery('intelligence artificielle avenir humanité')">🤖 IA & Futur</button>
+                <button class="quick-btn" onclick="searchQuery('tensions USA Chine Taiwan 2025')">⚡ Géopolitique</button>
+                <button class="quick-btn" onclick="searchQuery('migration déplacés réfugiés 2025')">👤 Humanité</button>
+              </div>
+            </div>
+          </div>
+          <div class="ai-meta" id="aiMeta" style="display:none">
+            <span class="ok" id="aiMetaStatus">✓ Analyse complète</span>
+            <span id="aiMetaTime">—</span>
+            <span id="aiMetaTokens">—</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- World Map -->
+      <div class="world-map-container fade-in">
+        <div class="map-header">
+          <div class="card-title">
+            <div class="card-title-icon">🗺️</div>
+            Réseau de Surveillance Mondial
+          </div>
+          <button class="btn btn-secondary" style="font-size:11px;padding:5px 12px" onclick="searchQuery('situation mondiale carte crises 2025')">🔍 Analyser carte</button>
+        </div>
+        <canvas id="worldCanvas"></canvas>
+        <div class="map-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Crise/Conflit</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Tension</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Stabilité</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--yellow)"></div>Économique</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div>Climatique</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>Tech/IA</div>
+        </div>
+      </div>
+      
+      <!-- Content grid -->
+      <div class="content-grid">
+        <div>
+          <!-- Tensions mondiales -->
+          <div class="card fade-in" style="margin-bottom:16px">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon">🌡️</div>Thermomètre des Tensions</div>
+              <div class="card-badge">LIVE</div>
+            </div>
+            <div class="card-body" id="tensionBars">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          
+          <!-- Conflits actifs -->
+          <div class="card fade-in" style="margin-bottom:16px">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon">⚔️</div>Conflits Actifs</div>
+              <div class="card-badge">32</div>
+            </div>
+            <div class="card-body" id="conflictsList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          
+          <!-- Économie -->
+          <div class="card fade-in" style="margin-bottom:16px">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon">💹</div>Indicateurs Économiques</div>
+              <div class="card-badge orange">ALERTE</div>
+            </div>
+            <div class="card-body" id="ecoList"><!-- JS --></div>
+          </div>
+          
+          <!-- Corrélations -->
+          <div class="card fade-in">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon">🔗</div>Corrélations Mondiales</div>
+              <div class="card-badge blue">IA</div>
+            </div>
+            <div class="card-body" id="corrList"><!-- JS --></div>
+          </div>
+        </div>
+        
+        <!-- Right panel -->
+        <div class="right-panel">
+          <!-- Oracle -->
+          <div class="oracle-widget">
+            <div class="oracle-title">🔮 Oracle NEXUS</div>
+            <div class="oracle-sub">Posez une question sur l'avenir du monde</div>
+            <textarea class="oracle-input" id="oracleInput" placeholder="Ex: Probabilité d'une récession mondiale? Comment l'IA va changer l'emploi? Avenir de la démocratie?"></textarea>
+            <div class="oracle-selects">
+              <select class="oracle-select" id="oracleDomain">
+                <option value="global">🌍 Géopolitique</option>
+                <option value="economy">💰 Économie</option>
+                <option value="climate">🌱 Climat</option>
+                <option value="tech">🤖 IA & Tech</option>
+                <option value="security">⚔️ Sécurité</option>
+                <option value="health">🏥 Santé</option>
+              </select>
+              <select class="oracle-select" id="oracleHorizon">
+                <option value="court_terme">Court terme (1an)</option>
+                <option value="moyen_terme">Moyen terme (5ans)</option>
+                <option value="long_terme">Long terme (20ans)</option>
+              </select>
+            </div>
+            <button class="oracle-btn" id="oracleBtn" onclick="runOracle()">
+              🔍 Interroger l'Oracle
+            </button>
+            <div class="oracle-result" id="oracleResult"></div>
+          </div>
+          
+          <!-- Scénarios -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon">⑂</div>Scénarios 12 Mois</div>
+              <div class="card-badge blue">IA</div>
+            </div>
+            <div class="card-body" id="scenarioList"><!-- JS --></div>
+          </div>
+          
+          <!-- Prédictions -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon">📊</div>Prédictions NEXUS</div>
+            </div>
+            <div class="card-body">
+              <div class="prediction-grid" id="predGrid"><!-- JS --></div>
+            </div>
+          </div>
+          
+          <!-- Actualités -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="card-title-icon">📰</div>Actualités</div>
+              <div class="card-badge green">LIVE</div>
+            </div>
+            <div class="card-body" id="newsFeed"><!-- JS --></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- PAGE: CONFLICTS -->
+    <div class="page-section" id="page-conflicts">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <h2 style="font-family:var(--font2);font-size:20px;font-weight:800">⚔️ Conflits & Crises Mondiales</h2>
+        <button class="btn btn-primary" style="font-size:12px" onclick="searchQuery('conflits guerres crises 2025 dernières nouvelles')">🔍 Actualités conflits</button>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <table style="width:100%;border-collapse:collapse">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border)">
+                <th style="text-align:left;padding:8px;font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:1px">Zone</th>
+                <th style="text-align:left;padding:8px;font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:1px">Intensité</th>
+                <th style="text-align:left;padding:8px;font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:1px">Bilan</th>
+                <th style="text-align:left;padding:8px;font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:1px">Impact</th>
+                <th style="padding:8px"></th>
+              </tr>
+            </thead>
+            <tbody id="conflictsTable"><!-- JS --></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- PAGE: ECONOMY -->
+    <div class="page-section" id="page-economy">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <h2 style="font-family:var(--font2);font-size:20px;font-weight:800">💰 Économie Mondiale</h2>
+        <button class="btn btn-primary" style="font-size:12px" onclick="searchQuery('économie mondiale bourse marchés 2025')">🔍 Analyse éco</button>
+      </div>
+      <div class="stats-grid" style="margin-bottom:16px">
+        <div class="stat-box" onclick="searchQuery('inflation monde banques centrales 2025')">
+          <div class="stat-val">+4.1%</div><div class="stat-lbl">Inflation Mondiale</div>
+        </div>
+        <div class="stat-box" onclick="searchQuery('dette mondiale record 2025')">
+          <div class="stat-val" style="color:var(--red)">$313T</div><div class="stat-lbl">Dette Mondiale Record</div>
+        </div>
+        <div class="stat-box" onclick="searchQuery('investissement IA technologie 2025')">
+          <div class="stat-val" style="color:var(--purple)">$1.8T</div><div class="stat-lbl">Invest. IA / 5 ans</div>
+        </div>
+        <div class="stat-box" onclick="searchQuery('énergie solaire éolienne croissance 2025')">
+          <div class="stat-val" style="color:var(--green)">+42%</div><div class="stat-lbl">Énergie Verte 2024</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">📊 Indicateurs Clés</div></div>
+        <div class="card-body" id="ecoListFull"><!-- JS --></div>
+      </div>
+    </div>
+    
+    <!-- PAGE: CLIMATE -->
+    <div class="page-section" id="page-climate">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <h2 style="font-family:var(--font2);font-size:20px;font-weight:800">🌡️ Crise Climatique</h2>
+        <button class="btn btn-primary" style="font-size:12px" onclick="searchQuery('changement climatique urgence 2025')">🔍 Analyse climat</button>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-body">
+          <div class="climate-ring-container">
+            <div class="climate-ring">
+              <svg width="100" height="100" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--bg2)" stroke-width="8"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--orange)" stroke-width="8"
+                  stroke-dasharray="188 251" stroke-linecap="round"/>
+              </svg>
+              <div class="climate-ring-label">
+                <div class="climate-ring-value">+1.48°</div>
+                <div class="climate-ring-text">RÉCHAUFF.</div>
+              </div>
+            </div>
+            <div class="climate-stats">
+              <div class="climate-stat"><span class="climate-stat-name">Trajectoire 2100</span><span class="climate-stat-val" style="color:var(--red)">3.2°C</span></div>
+              <div class="climate-stat"><span class="climate-stat-name">Événements extrêmes</span><span class="climate-stat-val" style="color:var(--orange)">+40%</span></div>
+              <div class="climate-stat"><span class="climate-stat-name">Terres arables touchées</span><span class="climate-stat-val" style="color:var(--yellow)">33%</span></div>
+              <div class="climate-stat"><span class="climate-stat-name">Solaire installé 2024</span><span class="climate-stat-val" style="color:var(--green)">+500 GW</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">🌊 Événements Climatiques</div></div>
+        <div class="card-body" id="climateTable"><!-- JS --></div>
+      </div>
+    </div>
+    
+    <!-- PAGE: HUMANITY -->
+    <div class="page-section" id="page-humanity">
+      <div style="margin-bottom:20px">
+        <h2 style="font-family:var(--font2);font-size:20px;font-weight:800;margin-bottom:4px">👤 État de l'Humanité</h2>
+        <p style="font-size:13px;color:var(--text2)">Indicateurs clés de bien-être mondial</p>
+      </div>
+      <div class="prediction-grid" id="humanityGrid" style="margin-bottom:16px"><!-- JS --></div>
+    </div>
+    
+    <!-- PAGE: PREDICTIONS -->
+    <div class="page-section" id="page-predictions">
+      <div style="margin-bottom:20px">
+        <h2 style="font-family:var(--font2);font-size:20px;font-weight:800;margin-bottom:4px">🔮 Prédictions NEXUS 2025-2050</h2>
+        <p style="font-size:13px;color:var(--text2)">Analyses prédictives basées sur IA et données mondiales</p>
+      </div>
+      <div class="prediction-grid" id="predGridFull"><!-- JS --></div>
+    </div>
+    
+    <!-- PAGE: REGIONS -->
+    <div class="page-section" id="page-regions">
+      <div style="margin-bottom:20px">
+        <h2 style="font-family:var(--font2);font-size:20px;font-weight:800">🗺️ Analyse par Régions</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px" id="regionsGrid"><!-- JS --></div>
+    </div>
+    
+  </main>
+</div>
+
+<!-- BOTTOM TABS (Mobile) -->
+<nav class="bottom-tabs">
+  <div class="bottom-tabs-inner">
+    <button class="tab-btn active" onclick="showPage('home',null,'home-tab')">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">Accueil</span>
+    </button>
+    <button class="tab-btn" onclick="showPage('conflicts',null,'conflicts-tab')">
+      <span class="tab-icon">⚔️</span>
+      <span class="tab-label">Conflits</span>
+      <span class="tab-badge">32</span>
+    </button>
+    <button class="tab-btn" onclick="showPage('climate',null,'climate-tab')">
+      <span class="tab-icon">🌍</span>
+      <span class="tab-label">Climat</span>
+    </button>
+    <button class="tab-btn" onclick="showPage('predictions',null,'pred-tab')">
+      <span class="tab-icon">🔮</span>
+      <span class="tab-label">Prédictions</span>
+    </button>
+    <button class="tab-btn" onclick="openModal('oracleModalFull')">
+      <span class="tab-icon">🧠</span>
+      <span class="tab-label">Oracle</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MODAL: Oracle Plein Écran -->
+<div class="modal-overlay" id="modal-oracleModalFull">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🔮 Oracle NEXUS — Analyse Prédictive</div>
+      <button class="modal-close" onclick="closeModal('oracleModalFull')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Question pour l'Oracle Mondial</label>
+        <textarea class="form-input" id="oracleFullQ" placeholder="Ex: Quelle est la probabilité d'une troisième guerre mondiale? Comment l'IA va transformer l'emploi d'ici 2030? Quel est l'avenir de la démocratie?"></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group">
+          <label class="form-label">Domaine</label>
+          <select class="form-input" id="oracleFullDomain">
+            <option>🌍 Géopolitique mondiale</option>
+            <option>💰 Économie & Finance</option>
+            <option>🌱 Climat & Environnement</option>
+            <option>🤖 IA & Technologie</option>
+            <option>⚔️ Conflits & Sécurité</option>
+            <option>👤 Humanité & Société</option>
+            <option>🏥 Santé mondiale</option>
+            <option>🚀 Futur de l'espèce humaine</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Horizon</label>
+          <select class="form-input" id="oracleFullHorizon">
+            <option>Court terme (6-12 mois)</option>
+            <option>Moyen terme (1-5 ans)</option>
+            <option>Long terme (5-20 ans)</option>
+            <option>Très long terme (20-50 ans)</option>
+          </select>
+        </div>
+      </div>
+      <div id="oracleFullResult" style="margin-top:14px;background:var(--bg);border-radius:10px;padding:14px;font-size:13px;line-height:1.7;color:var(--text);display:none;max-height:280px;overflow-y:auto">
+        <!-- Résultat Oracle -->
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('oracleModalFull')">Fermer</button>
+      <button class="btn btn-primary" id="oracleFullBtn" onclick="runOracleFull()">🔍 Rechercher & Analyser</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Rapport IA -->
+<div class="modal-overlay" id="modal-reportModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📊 Générateur de Rapport IA</div>
+      <button class="modal-close" onclick="closeModal('reportModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Sujets à inclure</label>
+        <div class="report-chips" id="reportChips">
+          <div class="report-chip selected" onclick="toggleChip(this)">Conflits</div>
+          <div class="report-chip" onclick="toggleChip(this)">Économie</div>
+          <div class="report-chip" onclick="toggleChip(this)">Climat</div>
+          <div class="report-chip selected" onclick="toggleChip(this)">Géopolitique</div>
+          <div class="report-chip" onclick="toggleChip(this)">IA & Tech</div>
+          <div class="report-chip" onclick="toggleChip(this)">Santé</div>
+          <div class="report-chip" onclick="toggleChip(this)">Humanité</div>
+          <div class="report-chip" onclick="toggleChip(this)">Énergie</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Format du rapport</label>
+        <select class="form-input" id="reportFormat">
+          <option value="brief">Rapport concis (bullet points)</option>
+          <option value="detailed">Rapport détaillé</option>
+          <option value="executive">Résumé exécutif</option>
+        </select>
+      </div>
+      <div id="reportResult" style="display:none;margin-top:14px;background:var(--bg);border-radius:10px;padding:16px;font-size:13px;line-height:1.7;max-height:280px;overflow-y:auto">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('reportModal')">Fermer</button>
+      <button class="btn btn-primary" id="reportBtn" onclick="generateReport()">📊 Générer le Rapport</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Settings -->
+<div class="modal-overlay" id="modal-settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">⚙️ Paramètres NEXUS</div>
+      <button class="modal-close" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Langue d'interface</label>
+        <select class="form-input">
+          <option>🇫🇷 Français</option>
+          <option>🇬🇧 English</option>
+          <option>🇩🇪 Deutsch</option>
+          <option>🇨🇳 中文</option>
+          <option>🇯🇵 日本語</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Régions à surveiller</label>
+        <div class="report-chips">
+          <div class="report-chip selected" onclick="toggleChip(this)">🌍 Afrique</div>
+          <div class="report-chip selected" onclick="toggleChip(this)">🌏 Asie</div>
+          <div class="report-chip selected" onclick="toggleChip(this)">🇪🇺 Europe</div>
+          <div class="report-chip selected" onclick="toggleChip(this)">🌎 Amériques</div>
+          <div class="report-chip" onclick="toggleChip(this)">🕌 Moyen-Orient</div>
+          <div class="report-chip" onclick="toggleChip(this)">🌊 Océanie</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Actualisation</label>
+        <select class="form-input"><option>Manuelle</option><option>5 min</option><option>15 min</option></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('settingsModal')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('settingsModal');showToast('Paramètres sauvegardés','success','✅')">Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// API CONFIGURATION
+// ═══════════════════════════════════════════
+const API_URL = 'http://localhost:8029'; // Change selon votre déploiement
+
+// ═══════════════════════════════════════════
+// ANTHROPIC API (Frontend direct)
+// ═══════════════════════════════════════════
+// async function callNexusAI(userPrompt, systemPrompt, useWebSearch = true) {
+//   const response = await fetch("http://localhost:8029/api/search/analyze", {
+//     method: "POST",
+//     headers: {"Content-Type": "application/json"},
+//     body: JSON.stringify({
+//       query: userPrompt,
+//       domain: "global",
+//       horizon: "court_terme"
+//     })
+//   });
+//   const data = await response.json();
+//   return data.analysis || "";
+// }
+
+/**
+ * NEXUS MUNDUS Ω — Client JS v3
+ * Remplace callNexusAI() dans votre index.html
+ *
+ * Collez ce bloc dans votre <script> en remplacement de l'ancien callNexusAI()
+ */
+
+// ─── SESSION ─────────────────────────────────────────────────────────
+let SESSION_ID = localStorage.getItem('nexus_session_id');
+async function ensureSession() {
+  if (SESSION_ID) return SESSION_ID;
+  const r = await fetch(`${API_URL}/api/sessions/create`, { method: 'POST' });
+  const d = await r.json();
+  SESSION_ID = d.session_id;
+  localStorage.setItem('nexus_session_id', SESSION_ID);
+  return SESSION_ID;
+}
+
+// ─── WEBSOCKET ALERTES (temps réel) ──────────────────────────────────
+let ws = null;
+function connectWebSocket() {
+  if (ws && ws.readyState === WebSocket.OPEN) return;
+
+  ws = new WebSocket(`ws://localhost:8029/ws/alerts`);
+
+  ws.onopen = () => {
+    console.log('[NEXUS WS] Connecté canal alertes');
+    showToast('🔴 Alertes temps réel connectées', 'success', '🌐');
+  };
+
+  ws.onmessage = (e) => {
+    const data = JSON.parse(e.data);
+    if (data.type === 'alert') {
+      const a = data.data;
+      showToast(`${a.severity === 'critical' ? '🔴' : '🟡'} ${a.title}`, a.severity === 'critical' ? 'error' : 'warning', '⚡');
+      // Optionnel : insérer dans la sidebar
+      prependAlertToSidebar(a);
+    }
+    if (data.type === 'daily_briefing') {
+      showToast('📋 Nouveau briefing quotidien disponible', 'info', '📰');
+      document.getElementById('aiResult').innerHTML = `<div class="ai-result">${formatAI(data.content)}</div>`;
+    }
+  };
+
+  ws.onerror = () => console.warn('[NEXUS WS] Erreur connexion');
+  ws.onclose = () => {
+    console.log('[NEXUS WS] Déconnecté — reconnexion dans 5s');
+    setTimeout(connectWebSocket, 5000);
+  };
+}
+
+function prependAlertToSidebar(alert) {
+  const container = document.getElementById('sidebarAlerts');
+  if (!container) return;
+  const sev   = alert.severity === 'critical' ? 'critical' : 'high';
+  const color = sev === 'critical' ? 'var(--red)' : 'var(--orange)';
+  const el    = document.createElement('div');
+  el.className = `alert-item ${sev}`;
+  el.innerHTML = `
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">
+      <div class="alert-dot" style="background:${color}"></div>
+      <div class="alert-item-title">${alert.title}</div>
+      <div style="margin-left:auto;font-size:9px;color:var(--text3)">NOW</div>
+    </div>
+    <div class="alert-item-sub">${alert.description || ''}</div>`;
+  el.onclick = () => searchQuery(alert.title);
+  container.prepend(el);
+}
+
+// ─── STREAMING SSE ────────────────────────────────────────────────────
+/**
+ * Remplace callNexusAI() — réponse en streaming token par token.
+ * onChunk(text) est appelé pour chaque fragment reçu.
+ * Retourne la réponse complète à la fin.
+ */
+async function streamNexusAI(query, domain = 'global', horizon = 'court_terme', onChunk = null) {
+  const sid = await ensureSession();
+
+  const response = await fetch(`${API_URL}/api/search/stream`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, domain, horizon, session_id: sid, language: 'fr' }),
+  });
+
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+  const reader  = response.body.getReader();
+  const decoder = new TextDecoder();
+  let   fullText = '';
+  let   buffer   = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop(); // garder la ligne incomplète
+
+    for (const line of lines) {
+      if (!line.startsWith('data:')) continue;
+      const raw = line.slice(5).trim();
+      if (!raw) continue;
+
+      try {
+        const evt = JSON.parse(raw);
+        if (evt.type === 'text') {
+          fullText += evt.content;
+          if (onChunk) onChunk(evt.content);
+        }
+        if (evt.type === 'error') throw new Error(evt.message);
+        if (evt.type === 'done')  return fullText;
+      } catch (parseErr) {
+        // Ignorer les lignes non-JSON (search tool events)
+      }
+    }
+  }
+  return fullText;
+}
+
+// ─── ORACLE MULTI-TOURS ───────────────────────────────────────────────
+let ORACLE_CONVERSATION_ID = null;
+
+async function runOracleStream(question, domain, horizon) {
+  const sid = await ensureSession();
+  const response = await fetch(`${API_URL}/api/oracle/stream`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      question, domain, horizon,
+      session_id: sid,
+      conversation_id: ORACLE_CONVERSATION_ID,
+    }),
+  });
+
+  const reader  = response.body.getReader();
+  const decoder = new TextDecoder();
+  let   buffer  = '';
+  let   display = '';
+
+  // Affichage progressif dans l'UI Oracle
+  const resultEl = document.getElementById('oracleResult');
+  if (resultEl) { resultEl.style.display = 'block'; resultEl.innerHTML = ''; }
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop();
+
+    for (const line of lines) {
+      if (!line.startsWith('data:')) continue;
+      try {
+        const evt = JSON.parse(line.slice(5).trim());
+        if (evt.type === 'meta' && evt.conversation_id) {
+          ORACLE_CONVERSATION_ID = evt.conversation_id; // mémoriser pour le prochain tour
+        }
+        if (evt.type === 'text') {
+          display += evt.content;
+          if (resultEl) resultEl.innerHTML = formatAI(display);
+        }
+      } catch (_) {}
+    }
+  }
+  return display;
+}
+
+// ─── INTÉGRATION DANS searchQuery() ──────────────────────────────────
+async function searchQuery(query) {
+  if (isSearching) return;
+  isSearching = true;
+
+  document.getElementById('searchInput').value = query;
+  document.getElementById('searchBtn').textContent = '⏳ Analyse...';
+  document.getElementById('searchBtn').classList.add('loading');
+  document.getElementById('aiThinking').style.display = 'flex';
+  document.getElementById('aiResult').innerHTML = '';
+  document.getElementById('aiStatus').textContent = '● Streaming...';
+  document.getElementById('aiStatus').style.color = 'var(--yellow)';
+
+  showToast('🔍 Analyse lancée : ' + query.substring(0, 40) + '...', 'info', '⚡');
+
+  const t0       = Date.now();
+  let   fullText = '';
+
+  try {
+    document.getElementById('aiThinking').style.display = 'none';
+    const resultEl = document.getElementById('aiResult');
+    resultEl.innerHTML = '<div class="ai-result" id="streamTarget"></div>';
+    const target = document.getElementById('streamTarget');
+
+    fullText = await streamNexusAI(
+      query, 'global', 'court_terme',
+      (chunk) => {
+        // Mise à jour token par token
+        target.innerHTML = formatAI(fullText + chunk);
+      }
+    );
+
+    target.innerHTML = formatAI(fullText);
+
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+    document.getElementById('aiMeta').style.display = 'flex';
+    document.getElementById('aiMetaStatus').textContent = '✓ Streaming complet';
+    document.getElementById('aiMetaStatus').style.color = 'var(--green)';
+    document.getElementById('aiMetaTime').textContent   = `${elapsed}s`;
+    document.getElementById('aiStatus').textContent     = '● Active';
+    document.getElementById('aiStatus').style.color     = 'var(--green)';
+    document.getElementById('aiTime').textContent       = new Date().toLocaleTimeString('fr-FR');
+
+    showToast('Analyse complète en ' + elapsed + 's', 'success', '✅');
+  } catch (e) {
+    document.getElementById('aiResult').innerHTML =
+      `<div style="color:var(--red);padding:12px">⚠️ Erreur: ${e.message}</div>`;
+    document.getElementById('aiStatus').textContent = '● Erreur';
+    document.getElementById('aiStatus').style.color = 'var(--red)';
+    showToast('Erreur: ' + e.message.substring(0, 50), 'error', '✗');
+  }
+
+  document.getElementById('searchBtn').textContent = '🔍 Analyser';
+  document.getElementById('searchBtn').classList.remove('loading');
+  isSearching = false;
+}
+
+
+// async function callNexusAI(userPrompt, systemPrompt, useWebSearch = true) {
+//   const response = await fetch("https://api.anthropic.com/v1/messages", {
+//     method: "POST",
+//     headers: {"Content-Type": "application/json"},
+//     body: JSON.stringify({
+//       model: "claude-sonnet-4-20250514",
+//       max_tokens: 1000,
+//       tools: useWebSearch ? [{"type": "web_search_20250305", "name": "web_search"}] : undefined,
+//       system: systemPrompt || `Tu es NEXUS MUNDUS Ω, système d'intelligence mondiale. 
+//         Analyse l'actualité, fournis des analyses géopolitiques, génère des scénarios et prédictions.
+//         Sois précis, factuel, cite tes sources. Format markdown avec emojis.`,
+//       messages: [{ role: "user", content: userPrompt }]
+//     })
+//   });
+//   const data = await response.json();
+//   return data.content.map(b => b.type === 'text' ? b.text : '').filter(Boolean).join('\n');
+// }
+
+// ═══════════════════════════════════════════
+// SEARCH & ANALYSIS
+// ═══════════════════════════════════════════
+let isSearching = false;
+
+async function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  await searchQuery(q);
+}
+
+async function searchQuery(query) {
+  if (isSearching) return;
+  isSearching = true;
+  
+  document.getElementById('searchInput').value = query;
+  document.getElementById('searchBtn').textContent = '⏳ Analyse...';
+  document.getElementById('searchBtn').classList.add('loading');
+  document.getElementById('aiThinking').style.display = 'flex';
+  document.getElementById('aiResult').innerHTML = '';
+  document.getElementById('aiMetaStatus').textContent = '';
+  document.getElementById('aiMeta').style.display = 'none';
+  document.getElementById('aiStatus').textContent = '● Recherche...';
+  document.getElementById('aiStatus').style.color = 'var(--yellow)';
+  
+  showToast('🔍 Recherche lancée: ' + query.substring(0,40)+'...', 'info', '⚡');
+  
+  const t0 = Date.now();
+  try {
+    const result = await callNexusAI(
+      `Effectue une recherche web complète sur: "${query}"\n\nFournis:\n1. 📰 Actualités récentes\n2. 🔍 Analyse approfondie\n3. 📊 Données clés\n4. ⚠️ Risques identifiés\n5. 🔮 Perspectives d'évolution\n6. 🌍 Impact humanité`,
+    );
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+    
+    document.getElementById('aiThinking').style.display = 'none';
+    document.getElementById('aiResult').innerHTML = `<div class="ai-result">${formatAI(result)}</div>`;
+    document.getElementById('aiMeta').style.display = 'flex';
+    document.getElementById('aiMetaStatus').textContent = '✓ Analyse complète';
+    document.getElementById('aiMetaStatus').style.color = 'var(--green)';
+    document.getElementById('aiMetaTime').textContent = `${elapsed}s`;
+    document.getElementById('aiStatus').textContent = '● Active';
+    document.getElementById('aiStatus').style.color = 'var(--green)';
+    document.getElementById('aiTime').textContent = new Date().toLocaleTimeString('fr-FR');
+    
+    showToast('Analyse complète en ' + elapsed + 's', 'success', '✅');
+  } catch(e) {
+    document.getElementById('aiThinking').style.display = 'none';
+    document.getElementById('aiResult').innerHTML = `<div style="color:var(--red);padding:12px">⚠️ Erreur: ${e.message}<br><small style="color:var(--text3)">Vérifiez la configuration de l'API Anthropic</small></div>`;
+    document.getElementById('aiStatus').textContent = '● Erreur';
+    document.getElementById('aiStatus').style.color = 'var(--red)';
+    showToast('Erreur API: ' + e.message.substring(0,50), 'error', '✗');
+  }
+  
+  document.getElementById('searchBtn').textContent = '🔍 Analyser';
+  document.getElementById('searchBtn').classList.remove('loading');
+  isSearching = false;
+}
+
+function formatAI(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong style="color:var(--orange)">$1</strong>')
+    .replace(/^### (.+)$/gm, '<h3 style="color:var(--orange);margin:10px 0 4px;font-size:13px">$1</h3>')
+    .replace(/^## (.+)$/gm, '<h2 style="color:var(--text);margin:14px 0 6px;font-size:14px;font-family:var(--font2)">$1</h2>')
+    .replace(/^# (.+)$/gm, '<h1 style="font-size:16px;margin:16px 0 8px;font-family:var(--font2)">$1</h1>')
+    .replace(/\n/g, '<br>');
+}
+
+// ═══════════════════════════════════════════
+// ORACLE
+// ═══════════════════════════════════════════
+async function runOracle() {
+  const q = document.getElementById('oracleInput').value.trim();
+  if (!q) { showToast('Posez une question à l\'Oracle', 'warning', '⚠️'); return; }
+  
+  const btn = document.getElementById('oracleBtn');
+  btn.textContent = '⏳ Analyse...';
+  btn.disabled = true;
+  
+  try {
+    const result = await callNexusAI(
+      `Oracle NEXUS: "${q}"\nDomaine: ${document.getElementById('oracleDomain').value}\nHorizon: ${document.getElementById('oracleHorizon').value}\n\nGénère analyse + 3 scénarios (optimiste/probable/pessimiste) + impact humanité.`
+    );
+    
+    const el = document.getElementById('oracleResult');
+    el.innerHTML = formatAI(result);
+    el.classList.add('visible');
+    showToast('Oracle: Analyse complète', 'ai', '🔮');
+  } catch(e) {
+    showToast('Erreur Oracle: ' + e.message, 'error', '✗');
+  }
+  
+  btn.textContent = '🔍 Interroger l\'Oracle';
+  btn.disabled = false;
+}
+
+async function runOracleFull() {
+  const q = document.getElementById('oracleFullQ').value.trim();
+  if (!q) { showToast('Posez une question', 'warning', '⚠️'); return; }
+  
+  const btn = document.getElementById('oracleFullBtn');
+  btn.textContent = '⏳ Analyse...';
+  btn.disabled = true;
+  
+  const result_el = document.getElementById('oracleFullResult');
+  result_el.innerHTML = '<div class="ai-thinking"><span>Oracle analyse en cours...</span><div class="dot-anim"><span></span><span></span><span></span></div></div>';
+  result_el.style.display = 'block';
+  
+  try {
+    const result = await callNexusAI(
+      `Oracle: "${q}"\nDomaine: ${document.getElementById('oracleFullDomain').value}\nHorizon: ${document.getElementById('oracleFullHorizon').value}\n\nAnalyse complète avec recherche web, tendances, 3 scénarios, prédictions humanité, signaux faibles.`
+    );
+    result_el.innerHTML = `<div class="ai-result">${formatAI(result)}</div>`;
+    showToast('Oracle NEXUS: Réponse complète', 'ai', '🔮');
+  } catch(e) {
+    result_el.innerHTML = `<span style="color:var(--red)">Erreur: ${e.message}</span>`;
+  }
+  
+  btn.textContent = '🔍 Rechercher & Analyser';
+  btn.disabled = false;
+}
+
+// ═══════════════════════════════════════════
+// REPORT GENERATOR
+// ═══════════════════════════════════════════
+async function generateReport() {
+  const selected = [...document.querySelectorAll('#reportChips .report-chip.selected')].map(c => c.textContent);
+  if (!selected.length) { showToast('Sélectionnez au moins un sujet', 'warning', '⚠️'); return; }
+  
+  const format = document.getElementById('reportFormat').value;
+  const btn = document.getElementById('reportBtn');
+  btn.textContent = '⏳ Génération...';
+  btn.disabled = true;
+  
+  const result_el = document.getElementById('reportResult');
+  result_el.innerHTML = '<div class="ai-thinking"><span>Génération du rapport...</span><div class="dot-anim"><span></span><span></span><span></span></div></div>';
+  result_el.style.display = 'block';
+  
+  try {
+    const result = await callNexusAI(
+      `Génère un rapport d'intelligence NEXUS sur: ${selected.join(', ')}\nFormat: ${format}\n\nInclus: résumé exécutif, situation actuelle (recherche web), risques, opportunités, recommandations.`
+    );
+    result_el.innerHTML = `<div class="ai-result">${formatAI(result)}</div>`;
+    showToast('Rapport généré avec succès', 'success', '📊');
+  } catch(e) {
+    result_el.innerHTML = `<span style="color:var(--red)">Erreur: ${e.message}</span>`;
+  }
+  
+  btn.textContent = '📊 Générer le Rapport';
+  btn.disabled = false;
+}
+
+function toggleChip(el) { el.classList.toggle('selected'); }
+
+// ═══════════════════════════════════════════
+// DATA — RENDER
+// ═══════════════════════════════════════════
+const TENSIONS = [
+  {l:'Moyen-Orient / Gaza', p:0.92, c:'var(--red)'},
+  {l:'Ukraine / Russie', p:0.88, c:'var(--red)'},
+  {l:'Urgence Climatique', p:0.82, c:'var(--teal)'},
+  {l:'Instabilité Sahel', p:0.78, c:'var(--orange)'},
+  {l:'Tensions USA-Chine', p:0.71, c:'var(--yellow)'},
+  {l:'Taiwan Détroit', p:0.60, c:'var(--yellow)'},
+  {l:'Économie Mondiale', p:0.58, c:'var(--green)'},
+];
+
+const CONFLICTS = [
+  {n:'Ukraine / Russie', r:'Europe Est', s:'critical', b:'+1.2M victimes', im:'Déstabilisation Europe'},
+  {n:'Gaza / Israël', r:'Moyen-Orient', s:'critical', b:'+50k morts Gaza', im:'Embrasement régional'},
+  {n:'Soudan', r:'Afrique', s:'critical', b:'+14k morts', im:'Crise humanitaire'},
+  {n:'Myanmar', r:'Asie du Sud-Est', s:'high', b:'+5k civils 2024', im:'Instabilité régionale'},
+  {n:'Sahel (Mali/Niger)', r:'Afrique Ouest', s:'high', b:'Milliers/an', im:'Menace régionale'},
+  {n:'Haïti', r:'Caraïbes', s:'medium', b:'État effondré', im:'Crise humanitaire'},
+];
+
+const ECO = [
+  {ic:'💹', n:'Inflation Mondiale', v:'+4.1%', t:'stable', tc:'var(--yellow)', d:'FMI 2025'},
+  {ic:'🏦', n:'Dette Mondiale Record', v:'$313T', t:'↑ hausse', tc:'var(--red)', d:'IIF 2025'},
+  {ic:'🛢️', n:'Prix Énergie', v:'±40%', t:'volatile', tc:'var(--orange)', d:'OPEC+'},
+  {ic:'🤖', n:'Investissement IA', v:'$1.8T/5ans', t:'↑ rapide', tc:'var(--purple)', d:'Goldman Sachs'},
+  {ic:'🌞', n:'Énergie Verte', v:'+42% 2024', t:'↑ positif', tc:'var(--green)', d:'IEA'},
+  {ic:'🏭', n:'Emploi Automatisé', v:'-12% postes', t:'↓ risque', tc:'var(--red)', d:'McKinsey'},
+];
+
+const SCENARIOS = [
+  {ic:'🔴', t:'Escalade Moyen-Orient', d:'Si négociations échouent · +pétrole +40%', p:'65%', pc:'var(--red)'},
+  {ic:'🟡', t:'Récession mondiale modérée', d:'Inflation persistante · Chômage +2%', p:'55%', pc:'var(--yellow)'},
+  {ic:'🟣', t:'Percée IA transforme emploi', d:'Automatisation 30% postes · Restructuration', p:'90%', pc:'var(--purple)'},
+  {ic:'🌊', t:'Franchissement 1.5°C permanent', d:'Migrations climatiques massives · ×2 extrêmes', p:'72%', pc:'var(--teal)'},
+];
+
+const PREDS = [
+  {dom:'GÉOPOLITIQUE', c:'var(--red)', n:'Ordre mondial multipolaire', p:'78%', h:'2025-2035'},
+  {dom:'IA & EMPLOI', c:'var(--purple)', n:'Disruption marché travail', p:'92%', h:'2025-2030'},
+  {dom:'CLIMAT', c:'var(--teal)', n:'Migrations climatiques massives', p:'85%', h:'2025-2040'},
+  {dom:'SANTÉ', c:'var(--blue)', n:'Nouvelle pandémie / résistance', p:'43%', h:'2025-2035'},
+  {dom:'ÉNERGIE', c:'var(--green)', n:'Transition solaire dominante', p:'88%', h:'2025-2035'},
+  {dom:'DÉMOCRATIE', c:'var(--yellow)', n:'Recul démocraties libérales', p:'62%', h:'2025-2030'},
+  {dom:'TECHNOLOGIE', c:'var(--orange)', n:'AGI / IA transformative', p:'38%', h:'2025-2035'},
+  {dom:'HUMANITÉ', c:'var(--green)', n:'Augmentation humain+tech', p:'55%', h:'2030-2050'},
+];
+
+const NEWS = [
+  {ic:'💹', icBg:'#FEF3C7', n:'FMI: Croissance 3.1% en 2025', s:'Endettement + IA', t:'Éco', tm:'48h'},
+  {ic:'⚡', icBg:'#DCFCE7', n:'Record solaire: +500 GW installés', s:'Transition accélérée', t:'Énergie', tm:'1j'},
+  {ic:'🏥', icBg:'#DBEAFE', n:'OMS: Vigilance H5N1 renforcée', s:'Pas encore pandémie', t:'Santé', tm:'3j'},
+  {ic:'🤖', icBg:'#F3E8FF', n:'IA: Agentic AI déploiement massif', s:'Disruption emploi col-blanc', t:'Tech', tm:'5j'},
+];
+
+const CORRS = [
+  {c:'.88', t:'Conflit → Inflation alimentaire', d:'Chaque conflit majeur: +12-30% prix alimentaires'},
+  {c:'.74', t:'Réchauffement → Migrations → Conflits', d:'1°C = +20% migrations, +15% conflits ressources'},
+  {c:'.71', t:'IA → Inégalités → Instabilité politique', d:'Automatisation sans redistribution = populismes'},
+  {c:'.82', t:'Démocratie → Paix → Développement', d:'Les démocraties font rarement la guerre entre elles'},
+];
+
+const CLIMATE_EVENTS = [
+  {e:'Cyclones record', mag:'+40% intensité', r:'Atlantique/Pacifique', u:'CRITIQUE'},
+  {e:'Sécheresses étendues', mag:'1/3 terres', r:'Afrique/Asie Sud', u:'CRITIQUE'},
+  {e:'Fonte glaces polaires', mag:'-13%/décennie', r:'Arctique/Antarctique', u:'CRITIQUE'},
+  {e:'Déforestation Amazonie', mag:'-11,000km²/an', r:'Brésil/Bolivie', u:'ÉLEVÉE'},
+  {e:'Pollution plastique', mag:'11M t/an', r:'Global', u:'ÉLEVÉE'},
+  {e:'Transition énergétique', mag:'+500 GW/an', r:'Global', u:'OPPORTUNITÉ'},
+];
+
+const HUMANITY = [
+  {ic:'🌐', n:'Fracture numérique', v:'3.2B offline', c:'var(--yellow)'},
+  {ic:'🧠', n:'Crise santé mentale', v:'+25% dépression', c:'var(--blue)'},
+  {ic:'👶', n:'Déclin natalité', v:'<2.1 TFT', c:'var(--teal)'},
+  {ic:'📚', n:'Enfants hors école', v:'300 millions', c:'var(--red)'},
+  {ic:'🏙️', n:'Urbanisation', v:'68% en 2050', c:'var(--orange)'},
+  {ic:'⚖️', n:'Recul démocratie', v:'-18 ans déclin', c:'var(--purple)'},
+  {ic:'🔬', n:'Médecine longévité', v:'+5ans/décennie', c:'var(--green)'},
+  {ic:'🤝', n:'Coopération ONU', v:'Fragilisée', c:'var(--text3)'},
+];
+
+const REGIONS = [
+  {n:'EUROPE', e:'🇪🇺', c:'var(--blue)', st:'ALERTE', p:72},
+  {n:'ASIE-PACIFIQUE', e:'🌏', c:'var(--yellow)', st:'TENSION', p:68},
+  {n:'AMÉRIQUES', e:'🌎', c:'var(--orange)', st:'ALERTE', p:60},
+  {n:'MOYEN-ORIENT', e:'🕌', c:'var(--red)', st:'CRITIQUE', p:88},
+  {n:'AFRIQUE', e:'🌍', c:'var(--orange)', st:'TENSION', p:65},
+  {n:'OCÉANIE', e:'🌊', c:'var(--teal)', st:'STABLE', p:40},
+  {n:'ARCTIQUE', e:'❄️', c:'var(--teal)', st:'SURVEILL.', p:55},
+  {n:'CYBERESPACE', e:'💻', c:'var(--purple)', st:'CRITIQUE', p:80},
+];
+
+
+
+let metricsCur = 0;
+const METRICS_DATA = [
+  {val:'8.1B', lbl:'Population Mondiale', badge:'↑ +200k/j', color:'var(--green)', query:'population mondiale 2025'},
+  {val:'32',   lbl:'Conflits Actifs',     badge:'→ Stable',  color:'var(--red)',   query:'conflits armés monde 2025'},
+  {val:'+1.48°', lbl:'Réchauffement',     badge:'↑ Hausse',  color:'var(--orange)',query:'réchauffement climatique 2025'},
+  {val:'$109T', lbl:'PIB Mondial',        badge:'↑ +3.1%',   color:'var(--green)', query:'PIB croissance économique mondiale 2025'},
+  {val:'703M',  lbl:'Personnes Affamées', badge:'↓ FAO 2024',color:'var(--red)',   query:'faim insécurité alimentaire monde 2025'},
+  {val:'800M',  lbl:'Users IA Quotidiens',badge:'↑ +40%',    color:'var(--purple)',query:'intelligence artificielle utilisateurs 2025'},
+  {val:'120M',  lbl:'Déplacés Forcés',   badge:'↑ UNHCR',   color:'var(--orange)',query:'déplacés réfugiés monde 2025'},
+];
+
+function renderMetricsCarousel() {
+  const track = document.getElementById('metricsTrack');
+  const dots  = document.getElementById('metricsDots');
+  const visib = window.innerWidth < 600 ? 2 : window.innerWidth < 900 ? 3 : 4;
+
+  track.innerHTML = METRICS_DATA.map(m => `
+    <div onclick="searchQuery('${m.query}')" style="
+      flex: 0 0 calc((100% - ${(visib-1)*10}px) / ${visib});
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    " onmouseover="this.style.borderColor='var(--orange)';this.style.boxShadow='var(--card-shadow-hover)'"
+       onmouseout="this.style.borderColor='var(--border)';this.style.boxShadow='none'">
+      <div style="font-family:var(--font2);font-size:20px;font-weight:700;color:${m.color};margin-bottom:3px">${m.val}</div>
+      <div style="font-size:11px;color:var(--text3);font-weight:500;line-height:1.3;margin-bottom:6px">${m.lbl}</div>
+      <div style="display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:${m.color}22;color:${m.color}">${m.badge}</div>
+    </div>`).join('');
+
+  const maxSlide = METRICS_DATA.length - visib;
+  dots.innerHTML = Array.from({length: maxSlide + 1}, (_, i) =>
+    `<div class="car-dot${i===0?' active':''}" onclick="goMetrics(${i})"></div>`
+  ).join('');
+
+  // Swipe tactile
+  let sx = 0;
+  track.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+  track.addEventListener('touchend',   e => {
+    const dx = sx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 40) slideMetrics(dx > 0 ? 1 : -1);
+  }, {passive:true});
+
+  goMetrics(0);
+}
+
+function slideMetrics(dir) {
+  const visib = window.innerWidth < 600 ? 2 : window.innerWidth < 900 ? 3 : 4;
+  const max   = METRICS_DATA.length - visib;
+  goMetrics(Math.max(0, Math.min(max, metricsCur + dir)));
+}
+
+function goMetrics(idx) {
+  metricsCur = idx;
+  const track = document.getElementById('metricsTrack');
+  const card  = track.querySelector('div');
+  if (!card) return;
+  const w = card.offsetWidth + 10;
+  track.style.transform = `translateX(-${idx * w}px)`;
+
+  document.querySelectorAll('#metricsDots .car-dot').forEach((d, i) =>
+    d.classList.toggle('active', i === idx)
+  );
+
+  const visib = window.innerWidth < 600 ? 2 : window.innerWidth < 900 ? 3 : 4;
+  document.getElementById('metPrev').disabled = idx === 0;
+  document.getElementById('metNext').disabled = idx >= METRICS_DATA.length - visib;
+}
+
+window.addEventListener('resize', () => renderMetricsCarousel());
+
+const DOMAINS = [
+  {ic:'🌐', lbl:'Tout',       val:'all',       color:'var(--orange)'},
+  {ic:'⚔️', lbl:'Conflits',   val:'conflicts',  color:'var(--red)'},
+  {ic:'💰', lbl:'Économie',   val:'economy',    color:'var(--yellow)'},
+  {ic:'🌱', lbl:'Climat',     val:'climate',    color:'var(--teal)'},
+  {ic:'🤖', lbl:'Tech & IA',  val:'tech',       color:'var(--purple)'},
+  {ic:'🏥', lbl:'Santé',      val:'health',     color:'var(--blue)'},
+  {ic:'👤', lbl:'Humanité',   val:'humanity',   color:'var(--green)'},
+];
+
+let domainCur = 0;
+let activeDomain = 0;
+
+function renderDomainCarousel() {
+  const track  = document.getElementById('domainTrack');
+  const dots   = document.getElementById('domainDots');
+  const visib  = window.innerWidth < 480 ? 3 : window.innerWidth < 768 ? 4 : DOMAINS.length;
+  const isCarousel = visib < DOMAINS.length;
+
+  track.innerHTML = DOMAINS.map((d, i) => `
+    <div onclick="selectDomain(${i})" id="dtab-${i}" style="
+      flex: ${isCarousel ? `0 0 calc((100% - ${(visib-1)*8}px) / ${visib})` : '1'};
+      display:flex;align-items:center;justify-content:center;gap:5px;
+      padding:8px 10px;border-radius:20px;
+      border:1.5px solid ${i===activeDomain?'transparent':'var(--border)'};
+      background:${i===activeDomain?d.color:'white'};
+      color:${i===activeDomain?'white':'var(--text2)'};
+      font-size:12px;font-weight:600;cursor:pointer;
+      white-space:nowrap;transition:all 0.2s;
+      box-shadow:${i===activeDomain?'0 4px 12px '+d.color+'44':'none'};
+    ">
+      <span style="font-size:13px">${d.ic}</span>
+      <span>${d.lbl}</span>
+    </div>`).join('');
+
+  if (isCarousel) {
+    const maxSlide = DOMAINS.length - visib;
+    dots.innerHTML = Array.from({length: maxSlide + 1}, (_, i) =>
+      `<div class="car-dot${i===0?' active':''}" onclick="goDomain(${i})"></div>`
+    ).join('');
+
+    let sx = 0;
+    track.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+    track.addEventListener('touchend',   e => {
+      const dx = sx - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > 40) {
+        const max = DOMAINS.length - visib;
+        goDomain(Math.max(0, Math.min(max, domainCur + (dx > 0 ? 1 : -1))));
+      }
+    }, {passive:true});
+
+    goDomain(0);
+  } else {
+    dots.innerHTML = '';
+  }
+}
+
+function selectDomain(idx) {
+  activeDomain = idx;
+  renderDomainCarousel();
+  const d = DOMAINS[idx];
+  if (d.val !== 'all') searchQuery(d.val + ' actualités monde 2025');
+}
+
+function goDomain(idx) {
+  domainCur = idx;
+  const track = document.getElementById('domainTrack');
+  const card  = track.querySelector('div');
+  if (!card) return;
+  const w = card.offsetWidth + 8;
+  track.style.transform = `translateX(-${idx * w}px)`;
+  document.querySelectorAll('#domainDots .car-dot').forEach((d, i) =>
+    d.classList.toggle('active', i === idx)
+  );
+}
+
+function renderAll() {
+
+  renderMetricsCarousel();
+  renderDomainCarousel();
+  // Tension bars
+  document.getElementById('tensionBars').innerHTML = TENSIONS.map(t => `
+    <div class="tension-item" onclick="searchQuery('${t.l} tension conflit 2025')" style="cursor:pointer">
+      <div class="tension-label">${t.l}</div>
+      <div class="tension-bar"><div class="tension-fill" style="width:${(t.p*100).toFixed(0)}%;background:${t.c}"></div></div>
+      <div class="tension-pct" style="color:${t.c}">${(t.p*100).toFixed(0)}%</div>
+    </div>`).join('');
+  
+  // Conflicts
+  document.getElementById('conflictsList').innerHTML = CONFLICTS.slice(0,5).map(c => `
+    <div class="conflict-item" onclick="searchQuery('conflit ${c.n} actualités 2025')">
+      <div class="conflict-dot" style="background:${c.s==='critical'?'var(--red)':c.s==='high'?'var(--orange)':'var(--yellow)'}"></div>
+      <div style="flex:1"><div class="conflict-name">${c.n}</div><div class="conflict-region">${c.r}</div></div>
+      <span class="severity-badge severity-${c.s}">${c.s.toUpperCase()}</span>
+    </div>`).join('');
+  
+  // Conflicts table
+  document.getElementById('conflictsTable').innerHTML = CONFLICTS.map(c => `
+    <tr style="border-bottom:1px solid var(--border);cursor:pointer" onclick="searchQuery('conflit ${c.n}')">
+      <td style="padding:10px 8px"><strong style="font-size:13px">${c.n}</strong><div style="font-size:11px;color:var(--text3)">${c.r}</div></td>
+      <td style="padding:10px 8px"><span class="severity-badge severity-${c.s}">${c.s.toUpperCase()}</span></td>
+      <td style="padding:10px 8px;font-size:12px;color:var(--text2)">${c.b}</td>
+      <td style="padding:10px 8px;font-size:12px;color:var(--text2)">${c.im}</td>
+      <td style="padding:10px 8px"><button class="btn btn-secondary" style="font-size:10px;padding:4px 8px" onclick="event.stopPropagation();searchQuery('analyse ${c.n}')">Analyser</button></td>
+    </tr>`).join('');
+  
+  // Eco list
+  const ecoHtml = ECO.map(e => `
+    <div class="eco-item" onclick="searchQuery('${e.n} économie 2025')">
+      <div class="eco-icon">${e.ic}</div>
+      <div style="flex:1"><div class="eco-name">${e.n}</div><div class="eco-sub">${e.d}</div></div>
+      <div style="text-align:right">
+        <div class="eco-value" style="color:${e.tc}">${e.v}</div>
+        <div class="eco-trend" style="background:${e.tc}22;color:${e.tc}">${e.t}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('ecoList').innerHTML = ecoHtml;
+  if(document.getElementById('ecoListFull')) document.getElementById('ecoListFull').innerHTML = ecoHtml;
+  
+  // Correlations
+  document.getElementById('corrList').innerHTML = CORRS.map(c => `
+    <div class="corr-item" onclick="searchQuery('${c.t}')">
+      <div class="corr-coeff">${c.c}</div>
+      <div><div class="corr-title">${c.t}</div><div class="corr-desc">${c.d}</div></div>
+    </div>`).join('');
+  
+  // Scenarios
+  document.getElementById('scenarioList').innerHTML = SCENARIOS.map(s => `
+    <div class="scenario-item" onclick="searchQuery('${s.t}')">
+      <div class="scenario-icon">${s.ic}</div>
+      <div class="scenario-body">
+        <div class="scenario-title">${s.t}</div>
+        <div class="scenario-desc">${s.d}</div>
+      </div>
+      <div class="scenario-pct" style="color:${s.pc}">${s.p}</div>
+    </div>`).join('');
+  
+  // Predictions
+  const predHtml = el => PREDS.map(p => `
+    <div class="prediction-card" onclick="searchQuery('${p.n} prédiction avenir')">
+      <div class="pred-domain" style="color:${p.c}">${p.dom}</div>
+      <div class="pred-title">${p.n}</div>
+      <div class="pred-prob" style="color:${parseFloat(p.p)>70?'var(--green)':parseFloat(p.p)>45?'var(--orange)':'var(--text3)'}">${p.p}</div>
+      <div class="pred-horizon">📅 ${p.h}</div>
+    </div>`).join('');
+  document.getElementById('predGrid').innerHTML = predHtml(PREDS.slice(0,4));
+  if(document.getElementById('predGridFull')) document.getElementById('predGridFull').innerHTML = predHtml(PREDS);
+  
+  // News feed
+  document.getElementById('newsFeed').innerHTML = NEWS.map(n => `
+    <div class="news-item" onclick="searchQuery('${n.n}')">
+      <div class="news-icon" style="background:${n.icBg}">${n.ic}</div>
+      <div class="news-content">
+        <div class="news-title">${n.n}</div>
+        <div class="news-meta"><span class="news-tag">${n.t}</span><span>${n.s}</span><span>Il y a ${n.tm}</span></div>
+      </div>
+    </div>`).join('');
+  
+  // Climate table
+  if(document.getElementById('climateTable')) {
+    document.getElementById('climateTable').innerHTML = CLIMATE_EVENTS.map(e => `
+      <div class="conflict-item" onclick="searchQuery('${e.e} 2025')">
+        <div class="conflict-dot" style="background:${e.u==='CRITIQUE'?'var(--red)':e.u==='ÉLEVÉE'?'var(--orange)':'var(--green)'}"></div>
+        <div style="flex:1">
+          <div class="conflict-name">${e.e}</div>
+          <div class="conflict-region">${e.r} · ${e.mag}</div>
+        </div>
+        <span class="severity-badge severity-${e.u==='CRITIQUE'?'critical':e.u==='ÉLEVÉE'?'high':'medium'}">${e.u}</span>
+      </div>`).join('');
+  }
+  
+  // Humanity grid
+  if(document.getElementById('humanityGrid')) {
+    document.getElementById('humanityGrid').innerHTML = HUMANITY.map(h => `
+      <div class="prediction-card" onclick="searchQuery('${h.n} humanité 2025')">
+        <div style="font-size:24px;margin-bottom:8px">${h.ic}</div>
+        <div class="pred-domain" style="color:var(--text3)">${h.n}</div>
+        <div class="pred-prob" style="color:${h.c}">${h.v}</div>
+      </div>`).join('');
+  }
+  
+  // Regions grid
+  if(document.getElementById('regionsGrid')) {
+    document.getElementById('regionsGrid').innerHTML = REGIONS.map(r => `
+      <div class="card" style="cursor:pointer;padding:16px;transition:all 0.2s" onclick="searchQuery('${r.n} actualités 2025')" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div style="font-size:24px">${r.e}</div>
+          <span class="severity-badge severity-${r.st==='CRITIQUE'?'critical':r.st==='ALERTE'||r.st==='TENSION'?'high':'medium'}" style="font-size:9px">${r.st}</span>
+        </div>
+        <div style="font-family:var(--font2);font-size:13px;font-weight:700;color:${r.c};margin-bottom:6px">${r.n}</div>
+        <div style="height:4px;background:var(--bg2);border-radius:2px;overflow:hidden">
+          <div style="height:100%;width:${r.p}%;background:${r.c};border-radius:2px;transition:width 1s ease"></div>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-top:4px">Indice de tension: ${r.p}%</div>
+      </div>`).join('');
+  }
+}
+
+// ═══════════════════════════════════════════
+// WORLD MAP CANVAS
+// ═══════════════════════════════════════════
+let canvasTick = 0;
+const MAP_NODES = [
+  {id:'nexus',lbl:'NEXUS',col:'#FF6B00',r:16,x:0.5,y:0.5,type:'hub'},
+  {id:'europe',lbl:'EU',col:'#82b1ff',r:11,x:0.52,y:0.28,type:'region'},
+  {id:'asie',lbl:'ASIE',col:'#ffd740',r:12,x:0.76,y:0.35,type:'region'},
+  {id:'ameriques',lbl:'AMÉR',col:'#FF6B00',r:10,x:0.18,y:0.38,type:'region'},
+  {id:'afrique',lbl:'AFR',col:'#69f0ae',r:10,x:0.5,y:0.5,type:'region'},
+  {id:'moyen',lbl:'M-OR',col:'#ff1744',r:10,x:0.61,y:0.38,type:'crisis'},
+  {id:'ukraine',lbl:'UKR',col:'#ff1744',r:9,x:0.57,y:0.24,type:'crisis'},
+  {id:'gaza',lbl:'GAZ',col:'#ff1744',r:8,x:0.60,y:0.36,type:'crisis'},
+  {id:'ai',lbl:'IA',col:'#8B5CF6',r:12,x:0.35,y:0.22,type:'tech'},
+  {id:'climat',lbl:'CLI',col:'#14B8A6',r:10,x:0.70,y:0.55,type:'clima'},
+  {id:'taiwan',lbl:'TWN',col:'#F59E0B',r:8,x:0.80,y:0.38,type:'tension'},
+];
+const MAP_LINKS = [
+  {s:'nexus',t:'europe'},{s:'nexus',t:'asie'},{s:'nexus',t:'ameriques'},
+  {s:'nexus',t:'afrique'},{s:'nexus',t:'moyen'},{s:'nexus',t:'ai'},
+  {s:'nexus',t:'climat'},{s:'europe',t:'ukraine'},{s:'moyen',t:'gaza'},
+  {s:'asie',t:'taiwan'},{s:'ai',t:'europe'},{s:'climat',t:'afrique'},
+];
+let mapNodes = [];
+
+function initCanvas() {
+  const cvs = document.getElementById('worldCanvas');
+  if (!cvs) return;
+  const ctx = cvs.getContext('2d');
+  cvs.width = cvs.offsetWidth;
+  cvs.height = cvs.offsetHeight;
+  const W = cvs.width, H = cvs.height;
+  
+  mapNodes = MAP_NODES.map(n => ({
+    ...n,
+    px: n.x * W + (Math.random()-0.5)*40,
+    py: n.y * H + (Math.random()-0.5)*30,
+    vx: (Math.random()-0.5)*0.4,
+    vy: (Math.random()-0.5)*0.4
+  }));
+  
+  // Background particles
+  const particles = Array.from({length:80},(_,i)=>({
+    x:Math.random()*W,y:Math.random()*H,
+    r:Math.random()*1.5,
+    col:`rgba(255,107,0,${0.04+Math.random()*0.08})`
+  }));
+  
+  cvs.onclick = e => {
+    const r = cvs.getBoundingClientRect();
+    const mx=e.clientX-r.left, my=e.clientY-r.top;
+    for(const n of mapNodes) {
+      if(Math.sqrt((n.px-mx)**2+(n.py-my)**2) < n.r+12) {
+        const q = n.lbl + ' ' + n.id + ' situation actualité 2025';
+        searchQuery(q);
+        showToast('Analyse: '+n.id,'info','🔍');
+        break;
+      }
+    }
+  };
+  
+  function animate() {
+    canvasTick++;
+    ctx.clearRect(0,0,W,H);
+    
+    // Dark background
+    ctx.fillStyle = '#0A1628';
+    ctx.fillRect(0,0,W,H);
+    
+    // Subtle grid
+    ctx.strokeStyle = 'rgba(255,107,0,0.04)';
+    ctx.lineWidth = 0.5;
+    for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    
+    // Center glow
+    const cg = ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.min(W,H)*0.45);
+    cg.addColorStop(0,'rgba(255,107,0,0.06)');
+    cg.addColorStop(1,'transparent');
+    ctx.fillStyle=cg;ctx.fillRect(0,0,W,H);
+    
+    // Particles
+    particles.forEach(p=>{
+      ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    });
+    
+    // Links
+    MAP_LINKS.forEach(l=>{
+      const s=mapNodes.find(n=>n.id===l.s),t=mapNodes.find(n=>n.id===l.t);
+      if(!s||!t)return;
+      ctx.save();ctx.strokeStyle='rgba(255,107,0,0.2)';ctx.lineWidth=0.8;
+      ctx.setLineDash([3,8]);ctx.lineDashOffset=-(canvasTick*0.3%11);
+      ctx.beginPath();ctx.moveTo(s.px,s.py);ctx.lineTo(t.px,t.py);ctx.stroke();
+      // Particle on link
+      const ft=(canvasTick*0.008+l.s.length*0.3)%1;
+      ctx.fillStyle='rgba(255,107,0,0.7)';ctx.globalAlpha=0.8;
+      ctx.beginPath();ctx.arc(s.px+(t.px-s.px)*ft,s.py+(t.py-s.py)*ft,1.5,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    });
+    
+    // Physics & draw nodes
+    mapNodes.forEach(n=>{
+      mapNodes.forEach(m=>{
+        if(n===m)return;
+        const dx=n.px-m.px,dy=n.py-m.py,d=Math.sqrt(dx*dx+dy*dy)||1;
+        if(d<120){const f=80/(d*d);n.vx+=(dx/d)*f*0.003;n.vy+=(dy/d)*f*0.003;}
+      });
+      n.vx+=(n.x*W-n.px)*0.0004;n.vy+=(n.y*H-n.py)*0.0004;
+      n.vx*=0.96;n.vy*=0.96;n.px+=n.vx;n.py+=n.vy;
+      n.px=Math.max(n.r+5,Math.min(W-n.r-5,n.px));
+      n.py=Math.max(n.r+5,Math.min(H-n.r-5,n.py));
+      
+      // Draw node
+      const pulse = Math.sin(canvasTick*0.06+n.r)*0.5+0.5;
+      if(n.type==='crisis'||n.type==='hub'){
+        ctx.save();ctx.strokeStyle=n.col;ctx.globalAlpha=pulse*0.3;ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.arc(n.px,n.py,n.r+6+pulse*10,0,Math.PI*2);ctx.stroke();ctx.restore();
+      }
+      const g=ctx.createRadialGradient(n.px-n.r*0.3,n.py-n.r*0.3,0,n.px,n.py,n.r);
+      g.addColorStop(0,n.col+'88');g.addColorStop(1,n.col+'22');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.px,n.py,n.r,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=n.col;ctx.globalAlpha=0.8;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(n.px,n.py,n.r,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+      ctx.fillStyle=n.col;ctx.font=`bold ${Math.min(8,n.r*0.55)}px 'Plus Jakarta Sans'`;
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.lbl,n.px,n.py);
+    });
+    
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// ═══════════════════════════════════════════
+// UI HELPERS
+// ═══════════════════════════════════════════
+function showPage(page, el, tabId) {
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  
+  // Sidebar nav items
+  if(el) {
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    el.classList.add('active');
+  }
+  
+  // Bottom tab buttons
+  if(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    const found = document.querySelector(`[data-tab="${tabId}"]`);
+    if(found) found.classList.add('active');
+  }
+  
+  closeSidebar();
+}
+
+function filterDomain(domain, el) {
+  document.querySelectorAll('.domain-tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  if(domain !== 'all') searchQuery(domain + ' actualités monde 2025');
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const toggle = document.getElementById('menuToggle');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+  document.getElementById('menuToggle').classList.remove('open');
+}
+
+function openModal(id) {
+  document.getElementById('modal-'+id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById('modal-'+id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+
+function toggleMobileSearch() {
+  document.getElementById('navSearch').classList.toggle('mobile-open');
+}
+
+function showNotifications() {
+  showToast('5 nouvelles alertes mondiales', 'warning', '🔔');
+  showToast('🔴 CRITIQUE: Escalade Moyen-Orient', 'error', '⚠️');
+}
+
+function showToast(msg, type, icon='ℹ️') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-body"><div class="toast-title">${msg}</div></div>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+// Live ticker
+const TICKER = [
+  ['🔴 Tensions Moyen-Orient: Surveillance accrue','warning'],
+  ['📊 FMI: Révision croissance 2025','info'],
+  ['🤖 IA: Nouveau modèle transformatif annoncé','ai'],
+  ['🌡️ Record température mondiale 2024','warning'],
+  ['🇺🇳 ONU: Appel urgence Soudan','error'],
+  ['⚡ Énergie: Record installations solaires','success'],
+];
+
+let tickerIdx = 0;
+setInterval(() => {
+  if(Math.random() < 0.4) {
+    const [m,t] = TICKER[tickerIdx % TICKER.length];
+    showToast(m, t, t==='error'?'🔴':t==='warning'?'⚠️':t==='success'?'✅':t==='ai'?'🤖':'ℹ️');
+    tickerIdx++;
+  }
+}, 12000);
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+window.addEventListener('load', () => {
+  ensureSession().then(() => console.log('[NEXUS] Session:', SESSION_ID));
+  connectWebSocket();
+  renderAll();
+  setTimeout(() => initCanvas(), 100);
+  setTimeout(() => showToast('NEXUS MUNDUS Ω — Intelligence mondiale initialisée', 'info', '🌍'), 600);
+  setTimeout(() => showToast('🔴 32 conflits actifs · Cliquez pour analyser', 'error', '⚠️'), 2000);
+  setTimeout(() => showToast('🧠 Recherche IA disponible · Utilisez la barre de recherche', 'ai', '🔍'), 4000);
+});
+
+window.addEventListener('resize', () => {
+  const cvs = document.getElementById('worldCanvas');
+  if(cvs) { cvs.width = cvs.offsetWidth; cvs.height = cvs.offsetHeight; }
+});
+</script>
+</body>
+</html>

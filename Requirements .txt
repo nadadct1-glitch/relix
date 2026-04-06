@@ -1,0 +1,25 @@
+# NEXUS MUNDUS Ω — Dépendances Python
+# pip install -r requirements.txt
+
+# ─── Core ───────────────────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+
+# ─── HTTP client ────────────────────────────────────────────────────
+httpx==0.28.1
+
+# ─── WebSockets (inclus dans uvicorn[standard]) ──────────────────────
+websockets==14.1
+
+# ─── Base de données (optionnel) ────────────────────────────────────
+asyncpg==0.30.0
+
+# ─── Scheduler ──────────────────────────────────────────────────────
+apscheduler==3.10.4
+
+# ─── Rate limiting ──────────────────────────────────────────────────
+slowapi==0.1.9
+
+# ─── Variables d'environnement ──────────────────────────────────────
+python-dotenv==1.0.1
